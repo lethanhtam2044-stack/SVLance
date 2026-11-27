@@ -1,0 +1,1429 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SVLance — Việc nhỏ, làm thật, trả đủ</title>
+<meta name="description" content="SVLance kết nối sinh viên đã xác thực với quán xá, cửa hàng gần trường cho các việc nhỏ: poster, video ngắn, nội dung mạng xã hội, dịch tài liệu. Đang thí điểm miễn phí.">
+<meta property="og:title" content="SVLance — Việc nhỏ, làm thật, trả đủ">
+<meta property="og:description" content="Nền tảng việc làm tự do vi mô kết nối sinh viên với doanh nghiệp nhỏ gần trường. Thí điểm miễn phí 2 tuần.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#2952FF">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232952FF'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='800' font-size='30' fill='%23D7FF3A' text-anchor='middle'%3ESV%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --primary:#2952FF; --primary-ink:#1A3AD6; --primary-soft:#E8EDFF;
+  --accent:#D7FF3A; --accent-ink:#0E1221;
+  --bg:#F7F8FB; --surface:#FFFFFF; --surface-2:#F0F2F7;
+  --text:#0E1221; --muted:#5A6275; --line:#E2E5EE;
+  --ok:#11845B; --err:#C9302C;
+  --radius:18px; --shadow:0 1px 2px rgba(14,18,33,.04),0 8px 24px rgba(14,18,33,.06);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --primary:#6F8BFF; --primary-ink:#9BB0FF; --primary-soft:#1A2350;
+    --bg:#0B0E18; --surface:#131828; --surface-2:#1A2033;
+    --text:#EEF1F8; --muted:#A3AAC0; --line:#262D44;
+    --ok:#3FD49A; --err:#FF7B76; --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.35);
+  }
+}
+:root[data-theme="dark"]{
+  --primary:#6F8BFF; --primary-ink:#9BB0FF; --primary-soft:#1A2350;
+  --bg:#0B0E18; --surface:#131828; --surface-2:#1A2033;
+  --text:#EEF1F8; --muted:#A3AAC0; --line:#262D44;
+  --ok:#3FD49A; --err:#FF7B76; --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+img,svg{max-width:100%}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+h1,h2,h3{line-height:1.15;margin:0;letter-spacing:-.02em}
+h1{font-size:clamp(2.2rem,5.4vw,3.9rem);font-weight:800}
+h2{font-size:clamp(1.7rem,3.6vw,2.6rem);font-weight:800}
+h3{font-size:1.15rem;font-weight:700}
+p{margin:0}
+.muted{color:var(--muted)}
+.eyebrow{display:inline-block;font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--primary);margin-bottom:12px}
+section{padding:88px 0}
+.section-head{max-width:680px;margin-bottom:44px}
+.section-head p{margin-top:14px;color:var(--muted);font-size:1.05rem}
+:focus-visible{outline:3px solid var(--primary);outline-offset:3px;border-radius:8px}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-weight:700;font-size:.95rem;padding:13px 22px;border-radius:999px;border:1.5px solid transparent;cursor:pointer;text-decoration:none;transition:transform .15s,background .15s,box-shadow .15s;white-space:nowrap}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--primary);color:#fff}
+.btn-primary:hover{background:var(--primary-ink);box-shadow:0 6px 18px rgba(41,82,255,.3)}
+:root[data-theme="dark"] .btn-primary{color:#0B0E18}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .btn-primary{color:#0B0E18}}
+.btn-accent{background:var(--accent);color:var(--accent-ink)}
+.btn-accent:hover{filter:brightness(.95);box-shadow:0 6px 18px rgba(170,210,0,.35)}
+.btn-ghost{background:transparent;border-color:var(--line);color:var(--text)}
+.btn-ghost:hover{border-color:var(--text)}
+.btn-sm{padding:9px 16px;font-size:.88rem}
+
+/* header */
+header.site{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid transparent;transition:border-color .2s}
+header.site.scrolled{border-bottom-color:var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.25rem;text-decoration:none;letter-spacing:-.02em}
+.logo-mark{width:34px;height:34px;border-radius:10px;background:var(--primary);color:var(--accent);display:grid;place-items:center;font-size:.85rem;font-weight:800}
+.logo b{color:var(--primary)}
+.nav-links{display:flex;gap:26px;list-style:none;margin:0;padding:0}
+.nav-links a{text-decoration:none;font-weight:500;font-size:.93rem;color:var(--muted);white-space:nowrap}
+.nav-links a:hover{color:var(--text)}
+.nav-cta{display:flex;gap:8px;align-items:center}
+.theme-btn{width:38px;height:38px;border-radius:50%;border:1.5px solid var(--line);background:transparent;color:var(--text);cursor:pointer;display:grid;place-items:center}
+@media (max-width:1100px){.nav-links{display:none}}
+
+.lang-switch{display:inline-flex;align-items:center;height:38px;padding:3px;border:1.5px solid var(--line);border-radius:999px}
+.lang-switch button{font:inherit;font-size:.78rem;font-weight:700;letter-spacing:.02em;border:0;background:transparent;color:var(--muted);padding:6px 10px;border-radius:999px;cursor:pointer;line-height:1}
+.lang-switch button[aria-pressed="true"]{background:var(--text);color:var(--bg)}
+.lang-switch button:not([aria-pressed="true"]):hover{color:var(--text)}
+
+/* hamburger + drawer menu */
+.menu-btn{display:none;width:42px;height:42px;border-radius:12px;border:0;background:var(--text);color:var(--bg);cursor:pointer;place-items:center}
+@media (max-width:1100px){.menu-btn{display:grid}}
+.drawer-overlay{position:fixed;inset:0;z-index:90;background:rgba(8,10,18,.55);opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+.drawer{position:fixed;top:0;left:0;bottom:0;z-index:100;width:min(86vw,380px);background:var(--surface);border-right:1px solid var(--line);display:flex;flex-direction:column;transform:translateX(-102%);transition:transform .3s cubic-bezier(.2,.8,.2,1);visibility:hidden}
+body.menu-open .drawer{transform:none;visibility:visible}
+body.menu-open .drawer-overlay{opacity:1;visibility:visible}
+body.menu-open{overflow:hidden}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 14px 20px;border-bottom:1px solid var(--line)}
+.drawer-close{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--text);cursor:pointer;display:grid;place-items:center}
+.drawer nav{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.dm-list,.dm-sub{list-style:none;margin:0;padding:0}
+.dm-item{border-bottom:1px solid var(--line)}
+.dm-row{display:flex;align-items:stretch}
+.dm-link{flex:1;display:flex;align-items:center;gap:12px;padding:17px 20px;text-decoration:none;font-weight:600;font-size:.95rem;text-transform:uppercase;letter-spacing:.01em;color:var(--text)}
+.dm-link:hover,.dm-link:focus-visible{background:var(--surface-2)}
+.dm-link svg{flex:none;width:22px;height:22px;color:var(--primary)}
+.dm-toggle{flex:none;width:58px;border:0;border-left:1px solid var(--line);background:transparent;color:var(--text);cursor:pointer;display:grid;place-items:center}
+.dm-toggle:hover{background:var(--surface-2)}
+.dm-toggle svg{transition:transform .2s}
+.dm-toggle[aria-expanded="true"] svg{transform:rotate(45deg)}
+.dm-sub{background:var(--surface-2);overflow:hidden;max-height:0;transition:max-height .25s ease}
+.dm-sub a{display:block;padding:13px 20px 13px 54px;text-decoration:none;font-size:.92rem;color:var(--muted);border-top:1px solid var(--line)}
+.dm-sub a:hover,.dm-sub a:focus-visible{color:var(--text);background:var(--surface)}
+.drawer-foot{padding:16px 20px 22px;border-top:1px solid var(--line);display:grid;gap:10px}
+.drawer-foot .btn{width:100%}
+.drawer-foot small{color:var(--muted);font-size:.8rem;text-align:center}
+@media (max-width:560px){.nav-cta .btn-ghost{display:none}}
+@media (max-width:420px){.nav-cta .btn-primary{display:none}}
+
+/* hero */
+.hero{padding:64px 0 72px}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+@media (max-width:920px){.hero-grid{grid-template-columns:1fr;gap:48px}}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-size:.85rem;font-weight:600;margin-bottom:24px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px color-mix(in srgb,var(--ok) 20%,transparent)}
+.hero h1 .hl{background:linear-gradient(transparent 62%,var(--accent) 62%);padding:0 4px;margin:0 -4px}
+:root[data-theme="dark"] .hero h1 .hl{background:none;color:var(--accent)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .hero h1 .hl{background:none;color:var(--accent)}}
+.role-toggle{display:inline-flex;background:var(--surface-2);border-radius:999px;padding:5px;margin:28px 0 20px;border:1px solid var(--line)}
+.role-toggle button{font:inherit;font-weight:600;font-size:.92rem;border:0;background:transparent;color:var(--muted);padding:9px 18px;border-radius:999px;cursor:pointer;transition:background .2s,color .2s}
+.role-toggle button[aria-pressed="true"]{background:var(--surface);color:var(--text);box-shadow:var(--shadow)}
+.hero-sub{font-size:1.12rem;color:var(--muted);max-width:540px;min-height:3.4em;transition:opacity .2s}
+.hero-points{list-style:none;padding:0;margin:20px 0 30px;display:grid;gap:10px}
+.hero-points li{display:flex;gap:10px;align-items:flex-start;font-weight:500}
+.hero-points svg{flex:none;margin-top:3px;color:var(--primary)}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+.fade{opacity:0}
+
+/* task card visual */
+.visual{position:relative;min-height:420px;display:grid;place-items:center}
+.blob{position:absolute;inset:6% 4%;border-radius:40px;background:radial-gradient(120% 100% at 20% 10%,var(--primary-soft),transparent 60%),radial-gradient(80% 80% at 90% 90%,color-mix(in srgb,var(--accent) 45%,transparent),transparent 60%)}
+.task{position:relative;width:min(360px,100%);background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 30px 60px -20px rgba(14,18,33,.25);transform:rotate(-2.5deg);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.task:hover{transform:rotate(0) translateY(-6px)}
+.task-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:.75rem;font-weight:700;padding:5px 10px;border-radius:999px;background:var(--primary-soft);color:var(--primary-ink)}
+.chip.ok{background:color-mix(in srgb,var(--ok) 14%,transparent);color:var(--ok)}
+.task h3{font-size:1.2rem;margin-bottom:4px}
+.task .from{font-size:.86rem;color:var(--muted);margin-bottom:16px}
+.task-meta{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}
+.task-meta div{background:var(--surface-2);border-radius:12px;padding:10px}
+.task-meta small{display:block;font-size:.7rem;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.task-meta strong{font-size:.95rem}
+.progress{display:flex;gap:6px;margin-bottom:8px}
+.progress span{flex:1;height:6px;border-radius:4px;background:var(--surface-2)}
+.progress span.on{background:var(--primary)}
+.progress-label{font-size:.78rem;color:var(--muted);display:flex;justify-content:space-between}
+.person{display:flex;gap:10px;align-items:center;margin-top:16px;padding-top:16px;border-top:1px dashed var(--line)}
+.avatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--primary),#8FA6FF);color:#fff;display:grid;place-items:center;font-weight:700;font-size:.85rem}
+.person small{display:block;color:var(--muted);font-size:.78rem}
+.float-note{position:absolute;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 14px;box-shadow:var(--shadow);font-size:.82rem;font-weight:600;display:flex;gap:8px;align-items:center}
+.float-note.n1{top:8%;right:0;transform:rotate(3deg)}
+.float-note.n2{bottom:8%;left:0;transform:rotate(-2deg)}
+.float-note .ic{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--accent);color:var(--accent-ink);font-size:.8rem}
+@media (max-width:480px){.float-note{display:none}.visual{min-height:auto}}
+
+/* stats */
+.stats{padding:0 0 88px}
+.stats-band{background:var(--text);color:var(--bg);border-radius:28px;padding:44px}
+:root[data-theme="dark"] .stats-band{background:var(--surface);color:var(--text);border:1px solid var(--line)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .stats-band{background:var(--surface);color:var(--text);border:1px solid var(--line)}}
+.stats-band h2{font-size:clamp(1.4rem,2.8vw,2rem);max-width:640px;margin-bottom:32px}
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+@media (max-width:860px){.stat-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:440px){.stat-grid{grid-template-columns:1fr}.stats-band{padding:28px 22px}}
+.stat{border-top:2px solid color-mix(in srgb,currentColor 18%,transparent);padding-top:16px}
+.stat .num{font-size:clamp(2.2rem,4vw,3rem);font-weight:800;color:var(--accent);letter-spacing:-.03em;line-height:1}
+.stat p{margin-top:10px;font-size:.93rem;opacity:.82}
+.source{margin-top:28px;font-size:.8rem;opacity:.6}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;counter-reset:s}
+@media (max-width:960px){.steps{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.steps{grid-template-columns:1fr}}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;position:relative}
+.step::before{counter-increment:s;content:"0" counter(s);display:block;font-weight:800;font-size:.85rem;color:var(--primary);margin-bottom:28px}
+.step h3{font-size:1.02rem;margin-bottom:8px}
+.step p{font-size:.9rem;color:var(--muted)}
+
+/* audience */
+.aud{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media (max-width:860px){.aud{grid-template-columns:1fr}}
+.aud-card{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:36px;display:flex;flex-direction:column}
+.aud-card.biz{background:var(--primary);color:#fff;border-color:var(--primary)}
+.aud-card.biz .muted{color:rgba(255,255,255,.78)}
+.aud-card.biz .eyebrow{color:var(--accent)}
+.aud-card h2{font-size:clamp(1.5rem,2.6vw,2rem);margin-bottom:12px}
+.benefits{list-style:none;padding:0;margin:24px 0 28px;display:grid;gap:14px}
+.benefits li{display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:start}
+.benefits .ic{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:var(--primary-soft);color:var(--primary-ink)}
+.aud-card.biz .benefits .ic{background:rgba(255,255,255,.16);color:var(--accent)}
+.benefits b{display:block;font-weight:700}
+.benefits span{font-size:.92rem}
+.aud-card .muted.small{font-size:.92rem}
+.jobs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.jobs span{font-size:.82rem;font-weight:600;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22)}
+.aud-card .btn{align-self:flex-start;margin-top:auto}
+
+/* compare */
+.table-wrap{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius)}
+table{width:100%;border-collapse:collapse;min-width:680px;font-size:.93rem}
+th,td{padding:16px 18px;text-align:left;border-bottom:1px solid var(--line)}
+thead th{font-size:.82rem;color:var(--muted);font-weight:600}
+thead th.us{color:var(--primary)}
+tbody tr:last-child td{border-bottom:0}
+td.us{background:color-mix(in srgb,var(--primary) 6%,transparent);font-weight:600}
+.y,.n,.p{display:inline-flex;align-items:center;gap:6px}
+.y{color:var(--ok)} .n{color:var(--muted)} .p{color:#B7791F}
+:root[data-theme="dark"] .p{color:#F0B95A}
+.compare-note{margin-top:14px;font-size:.85rem}
+
+/* pricing */
+.price-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:stretch}
+@media (max-width:860px){.price-grid{grid-template-columns:1fr}}
+.price-card{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:32px}
+.phase{display:flex;gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
+.phase:last-child{border-bottom:0;padding-bottom:0}
+.phase:first-of-type{padding-top:0}
+.phase .tag{flex:none;font-size:.75rem;font-weight:700;padding:5px 10px;border-radius:8px;background:var(--surface-2);height:fit-content}
+.phase .tag.free{background:var(--accent);color:var(--accent-ink)}
+.phase h3{margin-bottom:4px}
+.calc label{display:block;font-weight:600;margin-bottom:8px}
+.calc-input{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:14px;background:var(--bg);overflow:hidden}
+.calc-input:focus-within{border-color:var(--primary)}
+.calc-input input{flex:1;border:0;background:transparent;font:inherit;font-size:1.4rem;font-weight:700;padding:14px 16px;color:var(--text);min-width:0}
+.calc-input input:focus{outline:none}
+.calc-input span{padding:0 16px;font-weight:700;color:var(--muted)}
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 22px}
+.presets button{font:inherit;font-size:.82rem;font-weight:600;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--text);cursor:pointer}
+.presets button:hover{border-color:var(--primary);color:var(--primary)}
+.calc-rows{display:grid;gap:10px}
+.calc-row{display:flex;justify-content:space-between;align-items:baseline;padding:12px 0;border-bottom:1px dashed var(--line)}
+.calc-row:last-child{border-bottom:0}
+.calc-row strong{font-size:1.15rem}
+.calc-row.big strong{font-size:1.5rem;color:var(--ok)}
+.calc small{display:block;margin-top:14px;color:var(--muted);font-size:.82rem}
+
+/* sdg */
+.sdg{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media (max-width:860px){.sdg{grid-template-columns:1fr}}
+.sdg-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px;display:flex;gap:18px}
+.sdg-num{flex:none;width:54px;height:54px;border-radius:14px;display:grid;place-items:center;font-weight:800;font-size:1.2rem;color:#fff}
+.sdg-card h3{margin-bottom:6px;font-size:1rem}
+.sdg-card p{font-size:.9rem;color:var(--muted)}
+
+/* form */
+.signup{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.signup-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:start}
+@media (max-width:920px){.signup-grid{grid-template-columns:1fr;gap:32px}}
+.signup-aside ul{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:14px}
+.signup-aside li{display:flex;gap:12px;font-size:.95rem}
+.signup-aside li b{flex:none;width:26px;height:26px;border-radius:50%;background:var(--primary-soft);color:var(--primary-ink);display:grid;place-items:center;font-size:.8rem}
+.goal{margin-top:28px;padding:18px;border-radius:16px;background:var(--bg);border:1px solid var(--line);font-size:.9rem}
+.goal strong{color:var(--primary)}
+.form-card{background:var(--bg);border:1px solid var(--line);border-radius:24px;padding:28px}
+@media (max-width:520px){.form-card{padding:20px}}
+.tabs{display:grid;grid-template-columns:1fr 1fr;background:var(--surface-2);border-radius:14px;padding:5px;margin-bottom:24px}
+.tabs button{font:inherit;font-weight:700;font-size:.93rem;border:0;background:transparent;color:var(--muted);padding:11px;border-radius:10px;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--surface);color:var(--text);box-shadow:var(--shadow)}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:600px){.fgrid{grid-template-columns:1fr}}
+.field{display:flex;flex-direction:column;gap:6px}
+.field.full{grid-column:1/-1}
+.field>label,.field legend{font-weight:600;font-size:.9rem}
+.field legend{padding:0;margin-bottom:6px}
+fieldset.field{border:0;padding:0;margin:0;min-width:0}
+.req{color:var(--err)}
+.hint{font-size:.78rem;color:var(--muted)}
+input[type=text],input[type=email],input[type=tel],input[type=url],select,textarea{font:inherit;font-size:.95rem;color:var(--text);background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:11px 14px;width:100%;transition:border-color .15s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px color-mix(in srgb,var(--primary) 18%,transparent)}
+select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%235A6275' stroke-width='2'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:36px}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pills label{position:relative;cursor:pointer}
+.pills input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.pills span{display:inline-block;padding:8px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);font-size:.88rem;font-weight:500;transition:all .15s}
+.pills input:checked+span{background:var(--primary);border-color:var(--primary);color:#fff}
+.pills input:focus-visible+span{outline:3px solid var(--primary);outline-offset:2px}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:.86rem;color:var(--muted)}
+.consent input{margin-top:4px;width:18px;height:18px;accent-color:var(--primary);flex:none}
+.err-msg{font-size:.8rem;color:var(--err);font-weight:500;min-height:0}
+.field.invalid input,.field.invalid select{border-color:var(--err)}
+.form-foot{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:22px;flex-wrap:wrap}
+.form-foot .hint{max-width:320px}
+.thanks{text-align:center;padding:40px 10px}
+.thanks .big{width:72px;height:72px;margin:0 auto 20px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center}
+.thanks h3{font-size:1.5rem;margin-bottom:10px}
+.thanks p{color:var(--muted);max-width:420px;margin:0 auto 22px}
+
+/* lucky wheel */
+.thanks{padding:24px 4px 8px}
+.thanks-head{display:flex;align-items:center;gap:14px;text-align:left;max-width:460px;margin:0 auto 6px}
+.thanks-head .big{width:48px;height:48px;margin:0;flex:none}
+.thanks-head h3{font-size:1.25rem;margin-bottom:2px}
+.thanks-head p{margin:0;font-size:.9rem}
+.spin{margin-top:18px;padding-top:20px;border-top:1px dashed var(--line)}
+.choose{margin-top:18px;padding-top:20px;border-top:1px dashed var(--line)}
+.choose-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:460px;margin:6px auto 0}
+@media (max-width:420px){.choose-grid{grid-template-columns:1fr}}
+.choose-btn{display:flex;flex-direction:column;align-items:center;gap:6px;padding:20px 14px;border-radius:20px;border:2px solid var(--line);background:var(--surface);color:var(--text);font:inherit;cursor:pointer;transition:border-color .15s,transform .15s,box-shadow .15s}
+.choose-btn:hover,.choose-btn:focus-visible{border-color:var(--primary);transform:translateY(-2px);box-shadow:var(--shadow)}
+.choose-btn .ci{width:60px;height:60px;border-radius:18px;display:grid;place-items:center;background:var(--accent);color:#0E1221;margin-bottom:4px}
+.choose-btn .ci.alt{background:var(--primary);color:#fff}
+.choose-btn b{font-size:1.1rem;font-weight:800}
+.choose-btn small{color:var(--muted);font-size:.82rem;line-height:1.4}
+.booth{margin:18px auto 0;max-width:420px;padding:22px 20px;border-radius:20px;background:var(--surface);border:2px solid var(--primary);animation:pop .45s cubic-bezier(.2,1.4,.4,1)}
+.booth .prize-icon{background:var(--primary);color:#fff}
+.booth strong.name{display:block;font-size:1.35rem;font-weight:800;margin:4px 0 8px}
+.booth p{font-size:.92rem;margin:0 auto 14px!important}
+.booth-staff,.booth-reg{display:flex;flex-direction:column;align-items:center;gap:4px;margin-bottom:12px}
+.booth-staff small,.booth-reg small{color:var(--muted);font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;font-weight:700}
+.booth-staff b{font-size:1.2rem}
+.spin-title{font-weight:800;font-size:1.15rem;color:var(--text)!important;margin:0 auto 4px!important}
+.spin-sub{font-size:.9rem;margin:0 auto 14px!important}
+.wheel-wrap{position:relative;width:min(340px,100%);aspect-ratio:1;margin:0 auto}
+.wheel-wrap svg{width:100%;height:100%;display:block;overflow:visible}
+#wheelRot{transform-origin:0 0;transition:transform 5.2s cubic-bezier(.12,.75,.1,1)}
+/* màu vòng quay cố định, không đổi theo giao diện sáng/tối để các ô luôn tách bạch */
+.w-s0{fill:#2952FF} .w-s0t{fill:#fff;stroke:#fff}
+.w-s1{fill:#D7FF3A} .w-s1t{fill:#0E1221;stroke:#0E1221}
+.w-s2{fill:#FFFFFF} .w-s2t{fill:#0E1221;stroke:#0E1221}
+.w-s3{fill:#0E1221} .w-s3t{fill:#D7FF3A;stroke:#D7FF3A}
+.w-label{font:700 13.5px "Be Vietnam Pro",system-ui,sans-serif;stroke:none!important;letter-spacing:-.01em}
+.w-icon{fill:none!important;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.w-rim{fill:none;stroke:#0E1221;stroke-width:12}
+.w-dot{fill:var(--accent)}
+.w-dot.alt{fill:#fff}
+.w-pointer{fill:var(--err);stroke:#fff;stroke-width:3;stroke-linejoin:round;filter:drop-shadow(0 3px 4px rgba(0,0,0,.3))}
+.hub{position:absolute;left:50%;top:50%;width:21%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:4px solid #0E1221;background:var(--accent);color:#0E1221;font:800 .95rem "Be Vietnam Pro",sans-serif;cursor:pointer;display:grid;place-items:center;box-shadow:0 4px 14px rgba(0,0,0,.25);transition:transform .15s}
+.hub:hover:not(:disabled){transform:translate(-50%,-50%) scale(1.06)}
+.hub:disabled{cursor:default}
+.spin-actions{margin-top:18px}
+.spin-actions .btn{min-width:200px}
+.prize{margin:18px auto 0;max-width:420px;padding:20px;border-radius:20px;background:var(--surface);border:2px solid var(--primary);animation:pop .45s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(.85);opacity:0}to{transform:none;opacity:1}}
+.prize-icon{width:64px;height:64px;margin:0 auto 8px;border-radius:18px;background:var(--primary-soft);color:var(--primary-ink);display:grid;place-items:center}
+.prize small{display:block;color:var(--muted);font-size:.85rem}
+.prize strong.name{display:block;font-size:1.5rem;font-weight:800;margin:2px 0 12px}
+.prize-code{display:inline-block;font:800 1.15rem ui-monospace,Consolas,monospace;letter-spacing:.12em;padding:8px 16px;border-radius:12px;background:var(--accent);color:#0E1221}
+.prize p{font-size:.88rem;margin:12px auto 0!important}
+.odds{max-width:420px;margin:16px auto 0;text-align:left;font-size:.85rem}
+.odds summary{cursor:pointer;color:var(--muted);text-align:center;list-style:none}
+.odds summary::-webkit-details-marker{display:none}
+.odds summary span{text-decoration:underline;text-underline-offset:3px}
+.odds ul{list-style:none;padding:10px 14px;margin:8px 0 0;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.odds li{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px dashed var(--line)}
+.odds li:last-child{border-bottom:0}
+.odds .note{margin-top:8px;color:var(--muted);font-size:.78rem;text-align:center}
+#againBtn{margin-top:22px}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:200;overflow:hidden}
+.confetti i{position:absolute;top:-12px;width:9px;height:14px;border-radius:2px;animation:fall linear forwards}
+@keyframes fall{to{transform:translate3d(var(--dx),105vh,0) rotate(var(--rot));opacity:.9}}
+[hidden]{display:none!important}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+/* nhiều link portfolio */
+.pf-add-row{grid-column:1/-1;display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:-6px}
+.pf-add{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:.88rem;font-weight:700;color:var(--primary);background:transparent;border:1.5px dashed var(--primary);border-radius:999px;padding:7px 14px;cursor:pointer}
+.pf-add:hover{background:var(--primary-soft)}
+.pf-row{margin-top:-6px}
+.pf-line{display:flex;gap:8px;align-items:center}
+.pf-line input{flex:1;min-width:0}
+.pf-del{flex:none;width:42px;height:42px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer;display:grid;place-items:center}
+.pf-del:hover{border-color:var(--err);color:var(--err)}
+
+/* faq */
+.faq{max-width:820px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;padding:22px 40px 22px 0;font-weight:700;font-size:1.05rem;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";position:absolute;right:6px;top:50%;width:12px;height:12px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:translateY(-70%) rotate(45deg);transition:transform .2s}
+.faq details[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
+.faq details p{padding:0 0 22px;color:var(--muted);max-width:700px}
+
+/* footer */
+footer{padding:48px 0 110px}
+.foot{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:flex-start}
+.foot p{font-size:.88rem;color:var(--muted);margin-top:10px;max-width:420px}
+.foot-links{display:flex;gap:20px;flex-wrap:wrap;font-size:.9rem}
+.foot-links a{color:var(--muted);text-decoration:none}
+.foot-links a:hover{color:var(--text)}
+@media (min-width:861px){footer{padding-bottom:48px}}
+
+/* mobile sticky cta */
+.mobile-cta{position:fixed;left:12px;right:12px;bottom:12px;z-index:60;display:none;transform:translateY(140%);transition:transform .3s}
+.mobile-cta.show{transform:none}
+.mobile-cta .btn{width:100%;padding:15px;box-shadow:0 10px 30px rgba(14,18,33,.25)}
+@media (max-width:860px){.mobile-cta{display:block}}
+
+/* reveal */
+.js-reveal .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.js-reveal .reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion: reduce){.js-reveal .reveal{opacity:1;transform:none}}
+@media print{.js-reveal .reveal{opacity:1!important;transform:none!important}}
+</style>
+</head>
+<body>
+
+<header class="site" id="top">
+  <div class="wrap nav">
+    <a href="#top" class="logo" aria-label="SVLance — về đầu trang"><span class="logo-mark">SV</span><span>SV<b>Lance</b></span></a>
+    <ul class="nav-links">
+      <li><a href="#cach-hoat-dong">Cách hoạt động</a></li>
+      <li><a href="#sinh-vien">Cho sinh viên</a></li>
+      <li><a href="#doanh-nghiep">Cho doanh nghiệp</a></li>
+      <li><a href="#phi">Phí</a></li>
+      <li><a href="#faq">Câu hỏi</a></li>
+    </ul>
+    <div class="nav-cta">
+      <div class="lang-switch" role="group" aria-label="Ngôn ngữ / Language" data-i18n-skip>
+        <button type="button" data-lang="vi" aria-pressed="true" lang="vi">VI</button>
+        <button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button>
+      </div>
+      <button class="theme-btn" id="themeBtn" aria-label="Đổi giao diện sáng/tối" title="Đổi giao diện sáng/tối">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+      <a href="#dang-ky" class="btn btn-ghost btn-sm" data-cta="header" data-role="student">Tôi là sinh viên</a>
+      <a href="#dang-ky" class="btn btn-primary btn-sm" data-cta="header" data-role="sme">Tôi cần thuê</a>
+      <button class="menu-btn" id="menuBtn" aria-label="Mở menu" aria-expanded="false" aria-controls="drawer">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="drawer-overlay" id="drawerOverlay" aria-hidden="true"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Menu SVLance">
+  <div class="drawer-head">
+    <a href="#top" class="logo" data-close><span class="logo-mark">SV</span><span>SV<b>Lance</b></span></a>
+    <button class="drawer-close" id="drawerClose" aria-label="Đóng menu">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <nav aria-label="Menu chính">
+    <ul class="dm-list">
+      <li class="dm-item"><div class="dm-row"><a class="dm-link" href="#top" data-close>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Giới thiệu</a></div></li>
+      <li class="dm-item"><div class="dm-row"><a class="dm-link" href="#cach-hoat-dong" data-close>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="12" r="2.5"/><circle cx="6" cy="18" r="2.5"/><path d="M8.5 6H13a3 3 0 0 1 3 3v.5M15.6 13.4 8.4 16.9"/></svg>Cách hoạt động</a></div></li>
+      <li class="dm-item"><div class="dm-row"><a class="dm-link" href="#sinh-vien" data-close>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5M22 9v6"/></svg>Cho sinh viên</a>
+        <button class="dm-toggle" aria-expanded="false" aria-controls="sub-sv" aria-label="Mở mục Cho sinh viên"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button></div>
+        <ul class="dm-sub" id="sub-sv">
+          <li><a href="#sinh-vien" data-close>Lợi ích khi tham gia</a></li>
+          <li><a href="#cach-hoat-dong" data-close>Xác thực sinh viên thế nào</a></li>
+          <li><a href="#dang-ky" data-close data-cta="drawer" data-role="student">Đăng ký làm cộng tác viên</a></li>
+        </ul></li>
+      <li class="dm-item"><div class="dm-row"><a class="dm-link" href="#doanh-nghiep" data-close>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M5 12v8h14v-8M10 20v-5h4v5"/></svg>Cho doanh nghiệp</a>
+        <button class="dm-toggle" aria-expanded="false" aria-controls="sub-dn" aria-label="Mở mục Cho doanh nghiệp"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button></div>
+        <ul class="dm-sub" id="sub-dn">
+          <li><a href="#doanh-nghiep" data-close>Loại việc có thể đặt</a></li>
+          <li><a href="#so-sanh" data-close>So với các lựa chọn khác</a></li>
+          <li><a href="#dang-ky" data-close data-cta="drawer" data-role="sme">Đăng việc đầu tiên</a></li>
+        </ul></li>
+      <li class="dm-item"><div class="dm-row"><a class="dm-link" href="#phi" data-close>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h3"/></svg>Phí dịch vụ</a>
+        <button class="dm-toggle" aria-expanded="false" aria-controls="sub-phi" aria-label="Mở mục Phí dịch vụ"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button></div>
+        <ul class="dm-sub" id="sub-phi">
+          <li><a href="#phi" data-close>Thí điểm miễn phí</a></li>
+          <li><a href="#calcValue" data-close>Tính thử phí 12%</a></li>
+        </ul></li>
+      <li class="dm-item"><div class="dm-row"><a class="dm-link" href="#so-sanh" data-close>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 7h14M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"/></svg>So sánh</a></div></li>
+      <li class="dm-item"><div class="dm-row"><a class="dm-link" href="#tac-dong" data-close>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>Tác động (SDG)</a></div></li>
+      <li class="dm-item"><div class="dm-row"><a class="dm-link" href="#faq" data-close>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01"/></svg>Câu hỏi thường gặp</a></div></li>
+      <li class="dm-item"><div class="dm-row"><a class="dm-link" href="mailto:lethanhtam2044@gmail.com">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Liên hệ</a></div></li>
+    </ul>
+  </nav>
+  <div class="drawer-foot">
+    <a href="#dang-ky" class="btn btn-primary" data-close data-cta="drawer_foot" data-role="student">Tôi là sinh viên</a>
+    <a href="#dang-ky" class="btn btn-ghost" data-close data-cta="drawer_foot" data-role="sme">Tôi cần thuê</a>
+    <small>Thí điểm miễn phí 2 tuần</small>
+  </div>
+</aside>
+
+<main>
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="badge"><span class="dot"></span>Đang thí điểm miễn phí 2 tuần · Quanh Swinburne &amp; các trường lân cận</span>
+      <h1>Việc nhỏ, làm thật, <span class="hl">trả đủ.</span></h1>
+      <div class="role-toggle" role="group" aria-label="Chọn vai của bạn">
+        <button type="button" aria-pressed="true" data-role-btn="student">Tôi là sinh viên</button>
+        <button type="button" aria-pressed="false" data-role-btn="sme">Tôi là doanh nghiệp</button>
+      </div>
+      <p class="hero-sub" id="heroSub"></p>
+      <ul class="hero-points" id="heroPoints"></ul>
+      <div class="hero-actions">
+        <a href="#dang-ky" class="btn btn-primary" id="heroCta" data-cta="hero" data-i18n-skip>Đăng ký thí điểm</a>
+        <a href="#cach-hoat-dong" class="btn btn-ghost" data-cta="hero_how">Xem cách hoạt động</a>
+      </div>
+    </div>
+
+    <div class="visual" aria-hidden="true">
+      <div class="blob"></div>
+      <div class="float-note n1"><span class="ic">✓</span>Đã xác thực sinh viên</div>
+      <article class="task">
+        <div class="task-top">
+          <span class="chip">Thiết kế</span>
+          <span class="chip ok">● Đang thực hiện</span>
+        </div>
+        <h3>Poster khai trương quán cà phê</h3>
+        <p class="from">Quán cà phê gần trường · Quận 7</p>
+        <div class="task-meta">
+          <div><small>Giá</small><strong>250.000đ</strong></div>
+          <div><small>Thời hạn</small><strong>3 ngày</strong></div>
+          <div><small>Chỉnh sửa</small><strong>2 lần</strong></div>
+        </div>
+        <div class="progress"><span class="on"></span><span class="on"></span><span class="on"></span><span></span></div>
+        <div class="progress-label"><span>Bản nháp 1 đã gửi</span><span>Mốc 1/2 đã thanh toán</span></div>
+        <div class="person">
+          <span class="avatar">NA</span>
+          <div><strong>Sinh viên năm 2</strong><small>Thiết kế đồ họa · 6 sản phẩm trong portfolio</small></div>
+        </div>
+      </article>
+      <div class="float-note n2"><span class="ic">★</span>Đánh giá hai chiều sau mỗi việc</div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats" aria-labelledby="statsTitle">
+  <div class="wrap">
+    <div class="stats-band reveal">
+      <span class="eyebrow" style="color:var(--accent)">Vì sao cần SVLance</span>
+      <h2 id="statsTitle">Sinh viên có kỹ năng, quán xá cần người làm. Hai bên chỉ thiếu một cách tin nhau.</h2>
+      <div class="stat-grid">
+        <div class="stat"><div class="num" data-count="80.6">80,6%</div><p>sinh viên thấy khó tìm việc hợp với lịch học</p></div>
+        <div class="stat"><div class="num" data-count="52.8">52,8%</div><p>từng nhận việc freelance qua kênh không chính thức</p></div>
+        <div class="stat"><div class="num" data-count="72.2">72,2%</div><p>lo nhất là bị quỵt tiền khi nhận việc từ người lạ</p></div>
+        <div class="stat"><div class="num" data-count="61.1">61,1%</div><p>sẵn sàng thử dịch vụ có xác thực sinh viên (4–5/5)</p></div>
+      </div>
+      <p class="source">Nguồn: khảo sát 36 sinh viên do Đội Nhẹ Growing thực hiện, 17–22/09/2026. Số liệu SME sẽ được thu thập trong giai đoạn thí điểm.</p>
+    </div>
+  </div>
+</section>
+
+<!-- HOW -->
+<section id="cach-hoat-dong" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Cách hoạt động</span>
+      <h2>Năm bước, có người điều phối đi cùng.</h2>
+      <p>Trong giai đoạn thí điểm, đội SVLance trực tiếp ghép từng việc và theo dõi đến khi bàn giao. Bạn không phải tự đi tìm nhau.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><h3>Đăng ký</h3><p>Sinh viên ghi kỹ năng, thời gian rảnh, mức giá. Doanh nghiệp ghi việc cần làm, ngân sách, thời hạn.</p></div>
+      <div class="step reveal"><h3>Xác thực</h3><p>Kiểm tra thẻ sinh viên hoặc email trường, xem portfolio. Chỉ ghi nhận thông tin tối thiểu.</p></div>
+      <div class="step reveal"><h3>Chuẩn hóa yêu cầu</h3><p>Mỗi việc có sản phẩm bàn giao, thời hạn, số lần sửa và tiêu chí nghiệm thu rõ ràng.</p></div>
+      <div class="step reveal"><h3>Ghép nối &amp; theo dõi</h3><p>Điều phối viên giới thiệu sinh viên phù hợp qua Zalo và xem sản phẩm trước khi bàn giao.</p></div>
+      <div class="step reveal"><h3>Nghiệm thu &amp; đánh giá</h3><p>Doanh nghiệp trả trực tiếp cho sinh viên theo 2 mốc. Hai bên đánh giá lẫn nhau.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- AUDIENCES -->
+<section style="padding-top:0">
+  <div class="wrap aud">
+    <div class="aud-card reveal" id="sinh-vien">
+      <span class="eyebrow">Cho sinh viên</span>
+      <h2>Kiếm thêm từ kỹ năng bạn đang có.</h2>
+      <p class="muted small">Thiết kế, dựng video, viết content, dịch thuật: nhận việc theo từng nhiệm vụ, không cần đi ca cố định.</p>
+      <ul class="benefits">
+        <li><span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><b>Hợp lịch học</b><span class="muted">Chọn việc theo thời gian rảnh của từng học kỳ.</span></div></li>
+        <li><span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 7h18v12H3z"/><path d="M3 11h18"/></svg></span><div><b>Nhận đủ tiền đã thỏa thuận</b><span class="muted">Phí dịch vụ do doanh nghiệp trả, không trừ vào thu nhập của bạn.</span></div></li>
+        <li><span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 12l2 2 4-4"/><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg></span><div><b>Bớt lo bị quỵt</b><span class="muted">Yêu cầu rõ từ đầu, thanh toán theo 2 mốc, có người điều phối hỗ trợ.</span></div></li>
+        <li><span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 4h16v16H4z"/><path d="M4 14l4-4 5 5 3-3 4 4"/></svg></span><div><b>Portfolio từ dự án thật</b><span class="muted">Mỗi việc hoàn thành và mỗi đánh giá là bằng chứng năng lực.</span></div></li>
+      </ul>
+      <a href="#dang-ky" class="btn btn-primary" data-cta="student_card" data-role="student">Đăng ký làm cộng tác viên</a>
+    </div>
+
+    <div class="aud-card biz reveal" id="doanh-nghiep">
+      <span class="eyebrow">Cho doanh nghiệp nhỏ</span>
+      <h2>Có người làm nhanh, giá hợp việc nhỏ.</h2>
+      <p class="muted small">Dành cho quán ăn, cà phê, shop thời trang, dịch vụ địa phương cần làm việc lẻ mà không muốn thuê agency.</p>
+      <ul class="benefits">
+        <li><span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg></span><div><b>Người làm đã được xác thực</b><span class="muted">Có xác thực sinh viên và portfolio để xem trước.</span></div></li>
+        <li><span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 13h6M9 17h4"/></svg></span><div><b>Yêu cầu rõ, không phải thương lượng lại</b><span class="muted">Bản mô tả chuẩn: bàn giao gì, khi nào, sửa mấy lần.</span></div></li>
+        <li><span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 20V10M6 20V4M18 20v-6"/></svg></span><div><b>Có người kiểm tra chất lượng</b><span class="muted">Điều phối viên xem sản phẩm trước khi gửi bạn.</span></div></li>
+        <li><span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span><div><b>Không cam kết dài hạn</b><span class="muted">Cần việc nào đặt việc đó.</span></div></li>
+      </ul>
+      <div class="jobs" aria-label="Ví dụ loại việc"><span>Poster, banner</span><span>Video TikTok / Reels</span><span>Bài đăng fanpage</span><span>Dịch menu, tài liệu</span></div>
+      <a href="#dang-ky" class="btn btn-accent" data-cta="sme_card" data-role="sme">Đăng việc đầu tiên</a>
+    </div>
+  </div>
+</section>
+
+<!-- COMPARE -->
+<section id="so-sanh" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">So với các lựa chọn hiện có</span>
+      <h2>Không chỉ thêm một nơi đăng việc.</h2>
+      <p>Mỗi kênh đều có điểm mạnh riêng. SVLance tập trung vào một chỗ còn trống: việc nhỏ giữa sinh viên và doanh nghiệp ở cùng khu vực.</p>
+    </div>
+    <div class="table-wrap reveal">
+      <table>
+        <thead><tr><th scope="col">Tiêu chí</th><th scope="col" class="us">SVLance</th><th scope="col">Nhóm Facebook</th><th scope="col">Upwork / Fiverr</th><th scope="col">Trang tuyển dụng</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Xác thực tình trạng sinh viên</th><td class="us"><span class="y">✓ Có</span></td><td><span class="n">— Không</span></td><td><span class="n">— Không</span></td><td><span class="n">— Không</span></td></tr>
+          <tr><th scope="row">Phù hợp việc nhỏ, ngắn ngày</th><td class="us"><span class="y">✓ Trọng tâm</span></td><td><span class="y">✓ Có</span></td><td><span class="y">✓ Có</span></td><td><span class="n">— Thiên về dài hạn</span></td></tr>
+          <tr><th scope="row">Tiếng Việt, người làm gần bạn</th><td class="us"><span class="y">✓ Có</span></td><td><span class="y">✓ Có</span></td><td><span class="n">— Tiếng Anh, toàn cầu</span></td><td><span class="y">✓ Có</span></td></tr>
+          <tr><th scope="row">Có người điều phối ghép việc</th><td class="us"><span class="y">✓ Có</span></td><td><span class="n">— Tự tìm</span></td><td><span class="n">— Tự tìm</span></td><td><span class="n">— Tự tìm</span></td></tr>
+          <tr><th scope="row">Mô tả việc &amp; nghiệm thu chuẩn</th><td class="us"><span class="y">✓ Có</span></td><td><span class="n">— Không</span></td><td><span class="y">✓ Có</span></td><td><span class="n">— Không</span></td></tr>
+          <tr><th scope="row">Đánh giá hai chiều</th><td class="us"><span class="y">✓ Có</span></td><td><span class="n">— Không</span></td><td><span class="y">✓ Có</span></td><td><span class="p">~ Hạn chế</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="compare-note muted">Đánh giá dựa trên nội dung công khai của các nền tảng, truy cập tháng 9/2026.</p>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="phi" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Phí minh bạch</span>
+      <h2>Sinh viên nhận đủ. Phí công bố trước.</h2>
+    </div>
+    <div class="price-grid">
+      <div class="price-card reveal">
+        <div class="phase"><span class="tag free">Bây giờ</span><div><h3>Thí điểm 2 tuần: miễn phí</h3><p class="muted">Không thu phí từ cả hai phía. Đội SVLance dùng giai đoạn này để kiểm tra quy trình và chất lượng.</p></div></div>
+        <div class="phase"><span class="tag">Sau thí điểm</span><div><h3>Phí dịch vụ 12% do doanh nghiệp trả</h3><p class="muted">Phí được báo trước khi bạn xác nhận việc. Sinh viên nhận 100% số tiền đã thỏa thuận.</p></div></div>
+        <div class="phase"><span class="tag">Thanh toán</span><div><h3>Trả trực tiếp, theo 2 mốc</h3><p class="muted">Trong thí điểm, doanh nghiệp chuyển tiền thẳng cho sinh viên. SVLance không giữ tiền của bạn.</p></div></div>
+      </div>
+      <div class="price-card calc reveal">
+        <label for="calcValue">Thử tính: giá trị công việc</label>
+        <div class="calc-input"><input id="calcValue" type="text" inputmode="numeric" value="250.000" aria-describedby="calcNote"><span>VND</span></div>
+        <div class="presets" aria-label="Giá trị mẫu">
+          <button type="button" data-v="150000">150k · Bài đăng</button>
+          <button type="button" data-v="250000">250k · Poster</button>
+          <button type="button" data-v="400000">400k · Video ngắn</button>
+        </div>
+        <div class="calc-rows" aria-live="polite">
+          <div class="calc-row"><span>Phí dịch vụ 12% (doanh nghiệp trả)</span><strong id="calcFee">30.000đ</strong></div>
+          <div class="calc-row"><span>Doanh nghiệp trả tổng cộng</span><strong id="calcTotal">280.000đ</strong></div>
+          <div class="calc-row big"><span>Sinh viên nhận</span><strong id="calcStudent">250.000đ</strong></div>
+        </div>
+        <small id="calcNote">Áp dụng sau giai đoạn thí điểm. Mức phí đang được thử nghiệm và có thể điều chỉnh, luôn công bố trước khi xác nhận.</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SDG -->
+<section id="tac-dong" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Tác động</span>
+      <h2>Đóng góp cho 3 Mục tiêu Phát triển Bền vững.</h2>
+    </div>
+    <div class="sdg">
+      <div class="sdg-card reveal"><span class="sdg-num" style="background:#C5192D">4</span><div><h3>Giáo dục có chất lượng</h3><p>Sinh viên có kinh nghiệm nghề nghiệp thật ngay khi còn đi học.</p></div></div>
+      <div class="sdg-card reveal"><span class="sdg-num" style="background:#A21942">8</span><div><h3>Việc làm bền vững</h3><p>Thu nhập linh hoạt, minh bạch nhờ phạm vi việc và mốc thanh toán rõ ràng.</p></div></div>
+      <div class="sdg-card reveal"><span class="sdg-num" style="background:#DD1367">10</span><div><h3>Giảm bất bình đẳng</h3><p>Mở cơ hội cho sinh viên chưa có sẵn mối quan hệ trong nghề.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SIGNUP -->
+<section class="signup" id="dang-ky">
+  <div class="wrap signup-grid">
+    <div class="signup-aside reveal">
+      <span class="eyebrow">Đăng ký thí điểm</span>
+      <h2>Tham gia đợt đầu tiên.</h2>
+      <p class="muted" style="margin-top:14px">Số chỗ có hạn để đội điều phối kịp theo sát từng việc. Điền form trong khoảng 2 phút.</p>
+      <ul>
+        <li><b>1</b><span>Bạn gửi thông tin qua form này.</span></li>
+        <li><b>2</b><span>Điều phối viên liên hệ qua Zalo trong 24–48 giờ.</span></li>
+        <li><b>3</b><span>Sinh viên được xác thực; doanh nghiệp được hỗ trợ viết mô tả việc.</span></li>
+        <li><b>4</b><span>Bắt đầu việc đầu tiên, miễn phí trong 2 tuần.</span></li>
+      </ul>
+      <div class="goal">Mục tiêu đợt thí điểm: <strong>30–40 sinh viên</strong>, <strong>10–15 doanh nghiệp</strong> và <strong>10–15 việc hoàn thành</strong>.</div>
+    </div>
+
+    <div class="form-card reveal">
+      <div class="tabs" role="tablist" aria-label="Chọn loại đăng ký">
+        <button role="tab" id="tab-student" aria-controls="form-student" aria-selected="true" data-tab="student">Tôi là sinh viên</button>
+        <button role="tab" id="tab-sme" aria-controls="form-sme" aria-selected="false" data-tab="sme" tabindex="-1">Tôi là doanh nghiệp</button>
+      </div>
+
+      <!-- STUDENT FORM -->
+      <form id="form-student" role="tabpanel" aria-labelledby="tab-student" data-role="student" novalidate>
+        <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="fgrid">
+          <div class="field"><label for="s-name">Họ và tên <span class="req">*</span></label><input id="s-name" name="name" type="text" autocomplete="name" required><span class="err-msg"></span></div>
+          <div class="field"><label for="s-email">Email <span class="req">*</span></label><input id="s-email" name="email" type="email" autocomplete="email" required placeholder="Ưu tiên email trường"><span class="err-msg"></span></div>
+          <div class="field"><label for="s-school">Trường <span class="req">*</span></label><input id="s-school" name="school" type="text" required placeholder="VD: Swinburne Vietnam"><span class="err-msg"></span></div>
+          <div class="field"><label for="s-year">Năm học <span class="req">*</span></label>
+            <select id="s-year" name="year" required><option value="">Chọn</option><option>Năm 1</option><option>Năm 2</option><option>Năm 3</option><option>Năm 4</option><option>Đã ra trường</option></select><span class="err-msg"></span></div>
+          <fieldset class="field full" data-group="skills"><legend>Kỹ năng của bạn <span class="req">*</span></legend>
+            <div class="pills">
+              <label><input type="checkbox" name="skills" value="Thiết kế"><span>Thiết kế</span></label>
+              <label><input type="checkbox" name="skills" value="Dựng video"><span>Dựng video</span></label>
+              <label><input type="checkbox" name="skills" value="Viết nội dung"><span>Viết nội dung</span></label>
+              <label><input type="checkbox" name="skills" value="Dịch thuật"><span>Dịch thuật</span></label>
+              <label><input type="checkbox" name="skills" value="Khác" data-other="s-skills-other"><span>Khác</span></label>
+            </div><span class="err-msg"></span></fieldset>
+          <div class="field full other-field" id="s-skills-other-wrap" hidden><label for="s-skills-other">Kỹ năng khác của bạn <span class="req">*</span></label><input id="s-skills-other" name="skills_other" type="text" maxlength="200" placeholder="VD: Chụp ảnh sản phẩm, vẽ minh họa, làm website…"><span class="err-msg"></span></div>
+          <div class="field full"><label for="s-portfolio">Link portfolio</label><input id="s-portfolio" name="portfolio" type="url" placeholder="Behance, Drive, TikTok, Canva…"><span class="hint">Chưa có cũng được, đội sẽ hỏi sản phẩm mẫu.</span><span class="err-msg"></span></div>
+          <!-- Các link portfolio thêm (tạo bằng nút +) được chèn ngay trước dòng này -->
+          <div class="pf-add-row" id="pfAddRow" data-i18n-skip><button type="button" class="pf-add" id="pfAdd"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span id="pfAddText">Thêm link khác</span></button><span class="hint" id="pfAddHint"></span></div>
+          <div class="field"><label for="s-hours">Thời gian rảnh mỗi tuần</label>
+            <select id="s-hours" name="hours"><option value="">Chọn</option><option>Dưới 5 giờ</option><option>5–10 giờ</option><option>10–20 giờ</option><option>Trên 20 giờ</option></select></div>
+          <div class="field"><label for="s-rate">Mức giá kỳ vọng mỗi việc <span class="req">*</span></label>
+            <select id="s-rate" name="rate" required><option value="">Chọn</option><option>Dưới 100.000đ</option><option>100.000–200.000đ</option><option>200.000–400.000đ</option><option>Trên 400.000đ</option></select><span class="err-msg"></span></div>
+          <div class="field full"><label for="s-phone">Số Zalo / điện thoại <span class="req">*</span></label><input id="s-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required placeholder="09xx xxx xxx"><span class="err-msg"></span></div>
+          <div class="field full"><label class="consent"><input type="checkbox" name="consent" required><span>Tôi đồng ý để SVLance lưu các thông tin trên nhằm liên hệ và ghép việc trong giai đoạn thí điểm. SVLance chỉ thu thập thông tin tối thiểu và không yêu cầu CCCD hay bảng điểm.</span></label><span class="err-msg"></span></div>
+        </div>
+        <div class="form-foot"><span class="hint">Thông tin chỉ dùng để liên hệ và ghép việc, không chia sẻ cho bên thứ ba.</span><button type="submit" class="btn btn-primary" data-i18n-skip data-submit="student">Gửi đăng ký</button></div>
+      </form>
+
+      <!-- SME FORM -->
+      <form id="form-sme" role="tabpanel" aria-labelledby="tab-sme" data-role="sme" novalidate hidden>
+        <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="fgrid">
+          <div class="field"><label for="b-name">Tên doanh nghiệp / quán <span class="req">*</span></label><input id="b-name" name="business" type="text" autocomplete="organization" required><span class="err-msg"></span></div>
+          <div class="field"><label for="b-type">Loại hình <span class="req">*</span></label>
+            <select id="b-type" name="type" required><option value="">Chọn</option><option>Ăn uống</option><option>Thời trang</option><option>Dịch vụ địa phương</option><option>Khác</option></select><span class="err-msg"></span></div>
+          <div class="field"><label for="b-size">Số nhân viên</label>
+            <select id="b-size" name="size"><option value="">Chọn</option><option>1–5</option><option>6–15</option><option>Trên 15</option></select></div>
+          <div class="field"><label for="b-freq">Bạn cần thuê ngoài bao lâu một lần?</label>
+            <select id="b-freq" name="frequency"><option value="">Chọn</option><option>Hàng tuần</option><option>Hàng tháng</option><option>Vài tháng một lần</option><option>Hiếm khi</option></select></div>
+          <fieldset class="field full" data-group="tasks"><legend>Việc doanh nghiệp đang tìm kiếm <span class="req">*</span></legend>
+            <div class="pills">
+              <label><input type="checkbox" name="tasks" value="Thiết kế poster"><span>Thiết kế poster</span></label>
+              <label><input type="checkbox" name="tasks" value="Video ngắn"><span>Video ngắn</span></label>
+              <label><input type="checkbox" name="tasks" value="Nội dung mạng xã hội"><span>Nội dung mạng xã hội</span></label>
+              <label><input type="checkbox" name="tasks" value="Dịch tài liệu"><span>Dịch tài liệu</span></label>
+              <label><input type="checkbox" name="tasks" value="Khác" data-other="b-tasks-other"><span>Khác</span></label>
+            </div><span class="err-msg"></span></fieldset>
+          <div class="field full other-field" id="b-tasks-other-wrap" hidden><label for="b-tasks-other">Việc khác doanh nghiệp đang tìm kiếm <span class="req">*</span></label><input id="b-tasks-other" name="tasks_other" type="text" maxlength="200" placeholder="VD: Chụp ảnh món ăn, thiết kế menu, quay video review…"><span class="err-msg"></span></div>
+          <div class="field"><label for="b-budget">Ngân sách mỗi việc <span class="req">*</span></label>
+            <select id="b-budget" name="budget" required><option value="">Chọn</option><option>Dưới 150.000đ</option><option>150.000–300.000đ</option><option>300.000–500.000đ</option><option>Trên 500.000đ</option></select><span class="err-msg"></span></div>
+          <div class="field"><label for="b-deadline">Thời hạn mong muốn</label>
+            <select id="b-deadline" name="deadline"><option value="">Chọn</option><option>Trong 2–3 ngày</option><option>Trong 1 tuần</option><option>Trong 2 tuần</option></select></div>
+          <div class="field"><label for="b-contact">Người liên hệ <span class="req">*</span></label><input id="b-contact" name="contact" type="text" autocomplete="name" required><span class="err-msg"></span></div>
+          <div class="field"><label for="b-phone">Số Zalo / điện thoại <span class="req">*</span></label><input id="b-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required placeholder="09xx xxx xxx"><span class="err-msg"></span></div>
+          <div class="field full"><label for="b-note">Mô tả ngắn công việc ứng viên cần làm</label><textarea id="b-note" name="note" rows="3" placeholder="VD: Cần 1 poster khai trương khổ A3, phong cách tươi sáng, có logo quán."></textarea></div>
+          <div class="field full"><label class="consent"><input type="checkbox" name="consent" required><span>Tôi đồng ý để SVLance lưu các thông tin trên nhằm liên hệ và ghép việc trong giai đoạn thí điểm.</span></label><span class="err-msg"></span></div>
+        </div>
+        <div class="form-foot"><span class="hint">Thí điểm miễn phí. Bạn trả trực tiếp cho sinh viên theo 2 mốc đã thống nhất.</span><button type="submit" class="btn btn-primary" data-i18n-skip data-submit="sme">Gửi yêu cầu</button></div>
+      </form>
+
+      <div class="thanks" id="thanks" hidden tabindex="-1">
+        <div class="thanks-head">
+          <div class="big"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></div>
+          <div><h3>Đã nhận đăng ký!</h3><p id="thanksMsg" data-i18n-skip>Điều phối viên sẽ liên hệ với bạn qua Zalo trong 24–48 giờ.</p></div>
+        </div>
+
+        <!-- CHỌN TRÒ CHƠI: Vòng quay (chơi ngay) hoặc Bắn quà (chơi tại quầy). Chữ do JS tạo theo ngôn ngữ -->
+        <div class="choose" id="chooseBox" data-i18n-skip>
+          <p class="spin-title" id="chooseTitle"></p>
+          <p class="spin-sub" id="chooseSub"></p>
+          <div class="choose-grid">
+            <button type="button" class="choose-btn" id="chooseWheel">
+              <span class="ci"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8.5"/><path d="M12 13V4.5M12 13l7.4 4.2M12 13l-7.4 4.2"/><circle cx="12" cy="13" r="1.8"/><path d="M10.2 1.5h3.6L12 4z"/></svg></span>
+              <b id="cwTitle"></b><small id="cwSub"></small>
+            </button>
+            <button type="button" class="choose-btn" id="chooseBooth">
+              <span class="ci alt"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><path d="M12 1.5V6M12 18v4.5M1.5 12H6M18 12h4.5"/></svg></span>
+              <b id="cbTitle"></b><small id="cbSub"></small>
+            </button>
+          </div>
+        </div>
+
+        <!-- BẮN QUÀ: chơi tại quầy -->
+        <div class="booth" id="boothBox" hidden data-i18n-skip aria-live="polite">
+          <div class="prize-icon"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><path d="M12 1.5V6M12 18v4.5M1.5 12H6M18 12h4.5"/></svg></div>
+          <strong class="name" id="boothTitle"></strong>
+          <p id="boothText"></p>
+          <div class="booth-staff"><small id="boothStaffLabel"></small><b>Nguyễn Tuấn Huy</b></div>
+          <div class="booth-reg"><small id="boothRegLabel"></small><span class="prize-code" id="boothReg"></span></div>
+          <p class="muted" id="boothNote"></p>
+        </div>
+
+        <!-- VÒNG QUAY MAY MẮN: chữ do JS tạo theo ngôn ngữ (UI[lang].spin) -->
+        <div class="spin" id="spinBox" hidden data-i18n-skip>
+          <p class="spin-title" id="spinTitle"></p>
+          <p class="spin-sub" id="spinSub"></p>
+          <div class="wheel-wrap">
+            <svg id="wheelSvg" viewBox="-160 -160 320 320" role="img" aria-labelledby="spinTitle">
+              <g id="wheelRot"></g>
+              <circle class="w-rim" r="148"/>
+              <g id="wheelDots"></g>
+              <path class="w-pointer" d="M0 -128 L-15 -162 L15 -162 Z"/>
+            </svg>
+            <button type="button" class="hub" id="hubBtn">SV</button>
+          </div>
+          <div class="spin-actions"><button type="button" class="btn btn-accent" id="spinBtn"></button></div>
+          <div class="prize" id="prizeBox" hidden aria-live="polite">
+            <div class="prize-icon" id="prizeIcon"></div>
+            <small id="prizeLead"></small>
+            <strong class="name" id="prizeName"></strong>
+            <span class="prize-code" id="prizeCode"></span>
+            <p class="muted" id="prizeNote"></p>
+          </div>
+        </div>
+
+        <button type="button" class="btn btn-ghost" id="againBtn" hidden>Gửi thêm một đăng ký</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="wrap">
+    <div class="section-head reveal"><span class="eyebrow">Câu hỏi thường gặp</span><h2>Bạn có thể đang thắc mắc…</h2></div>
+    <div class="faq reveal">
+      <details><summary>Tham gia SVLance có mất phí không?</summary><p>Giai đoạn thí điểm 2 tuần hoàn toàn miễn phí cho cả hai phía. Sau đó, SVLance thử nghiệm phí dịch vụ 12% trên giá trị việc hoàn thành, do doanh nghiệp trả và được công bố trước khi xác nhận. Sinh viên luôn nhận đủ số tiền đã thỏa thuận.</p></details>
+      <details><summary>Tiền có đi qua SVLance không?</summary><p>Không. Trong giai đoạn thí điểm, doanh nghiệp trả trực tiếp cho sinh viên theo 2 mốc đã thống nhất trong bản mô tả việc. SVLance không giữ tiền. Khi mở rộng, cơ chế bảo vệ thanh toán chỉ được cung cấp thông qua đối tác thanh toán được cấp phép.</p></details>
+      <details><summary>Xác thực sinh viên như thế nào? Dữ liệu nào được lưu?</summary><p>Đội kiểm tra thẻ sinh viên còn hiệu lực hoặc email trường, và xem portfolio hoặc sản phẩm mẫu. Chỉ ghi nhận lượng thông tin tối thiểu, không yêu cầu CCCD hay bảng điểm. Bạn có thể yêu cầu xóa dữ liệu bất cứ lúc nào.</p></details>
+      <details><summary>Nếu sản phẩm không đạt yêu cầu thì sao?</summary><p>Mỗi việc có tiêu chí nghiệm thu và số lần chỉnh sửa ghi rõ từ đầu. Trong các giao dịch đầu, điều phối viên xem sản phẩm trước khi bàn giao và chặn những bản rõ ràng chưa đạt. Nếu vẫn có vấn đề, đội hỗ trợ xử lý và tìm người thay thế.</p></details>
+      <details><summary>Nếu doanh nghiệp không trả tiền thì sao?</summary><p>Việc thanh toán chia thành 2 mốc nên sinh viên không phải làm hết rồi mới được trả. Điều phối viên theo dõi từng mốc, và lịch sử đánh giá hai chiều giúp lọc ra những bên không giữ cam kết.</p></details>
+      <details><summary>Vì sao chỉ thí điểm quanh Swinburne?</summary><p>Bắt đầu nhỏ giúp đội theo sát từng việc và đo đúng chất lượng. SVLance chỉ mở sang trường lân cận khi khu vực đầu tiên chứng minh được doanh nghiệp quay lại đặt việc và chất lượng ổn định.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <a href="#top" class="logo"><span class="logo-mark">SV</span><span>SV<b>Lance</b></span></a>
+      <p>Dự án của Đội Nhẹ Growing, Swin-Biz Rockstar 2026 Mùa 6, Bảng 1: Nền kinh tế Gen Z.</p>
+    </div>
+    <div class="foot-links">
+      <a href="mailto:lethanhtam2044@gmail.com">lethanhtam2044@gmail.com</a>
+      <a href="#faq">Chính sách dữ liệu</a>
+      <span class="muted">© 2026 SVLance</span>
+    </div>
+  </div>
+</footer>
+
+<div class="mobile-cta" id="mobileCta"><a href="#dang-ky" class="btn btn-primary" data-cta="mobile_sticky">Đăng ký thí điểm miễn phí</a></div>
+
+<script>
+/* =========================================================
+   1. TRACKING — nối GA4 / Plausible / Umami tại đây
+   ========================================================= */
+const UTM = (() => {
+  const p = new URLSearchParams(location.search), o = {};
+  ["utm_source","utm_medium","utm_campaign","utm_content"].forEach(k => { if (p.get(k)) o[k] = p.get(k); });
+  try { if (Object.keys(o).length) sessionStorage.setItem("svl_utm", JSON.stringify(o)); else Object.assign(o, JSON.parse(sessionStorage.getItem("svl_utm") || "{}")); } catch (e) {}
+  return o;
+})();
+
+function track(event, props = {}) {
+  const payload = { event, ...props, ...UTM, ts: new Date().toISOString() };
+  // TODO: gtag('event', event, payload);  hoặc  plausible(event, { props: payload });
+  console.log("[track]", payload);
+}
+
+/* =========================================================
+   2. SUBMIT — nối Google Sheets (Apps Script) / Formspree / Supabase
+   ========================================================= */
+// Dán URL Web App của Google Apps Script vào đây (dạng https://script.google.com/macros/s/.../exec).
+// Xem HUONG-DAN-GOOGLE-SHEETS.md. Để trống thì dữ liệu chỉ lưu trong trình duyệt (chế độ thử).
+const SHEETS_WEBHOOK = "https://script.google.com/macros/s/AKfycbzEDNG7-7diU1zUlGWwIgnr_fBSkrMaYA6OmffqtPfdP_JEEsEslJ3zysT4wS_NjwEX/exec";
+
+async function submitLead(role, data) {
+  const record = { role, lang, ...data, ...UTM, page: location.href, submitted_at: new Date().toISOString() };
+  if (SHEETS_WEBHOOK) {
+    // text/plain + no-cors: tránh preflight CORS mà Apps Script không hỗ trợ.
+    // Phản hồi là "opaque" nên chỉ bắt được lỗi mạng, không đọc được kết quả từ script.
+    await fetch(SHEETS_WEBHOOK, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(record) });
+  } else {
+    console.log("[submitLead]", record);
+    try { const all = JSON.parse(localStorage.getItem("svl_leads") || "[]"); all.push(record); localStorage.setItem("svl_leads", JSON.stringify(all)); } catch (e) {}
+  }
+  return true;
+}
+
+/* =========================================================
+   3. UI
+   ========================================================= */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* =========================================================
+   I18N — chuyển VI / EN
+   Chữ tĩnh: tra từ điển I18N_EN (khóa = câu tiếng Việt gốc).
+   Chữ do JS tạo: lấy từ UI[lang].
+   ========================================================= */
+const I18N_EN = {"SVLance — về đầu trang": "SVLance — back to top", "Cách hoạt động": "How it works", "Cho sinh viên": "For students", "Cho doanh nghiệp": "For businesses", "Phí": "Fees", "Câu hỏi": "FAQ", "Đổi giao diện sáng/tối": "Toggle light/dark mode", "Tôi là sinh viên": "I'm a student", "Tôi cần thuê": "I want to hire", "Mở menu": "Open menu", "Menu SVLance": "SVLance menu", "Đóng menu": "Close menu", "Menu chính": "Main menu", "Giới thiệu": "About", "Mở mục Cho sinh viên": "Expand For students", "Lợi ích khi tham gia": "Why join", "Xác thực sinh viên thế nào": "How student verification works", "Đăng ký làm cộng tác viên": "Join as a freelancer", "Mở mục Cho doanh nghiệp": "Expand For businesses", "Loại việc có thể đặt": "Jobs you can order", "So với các lựa chọn khác": "Compared with alternatives", "Đăng việc đầu tiên": "Post your first job", "Phí dịch vụ": "Service fee", "Mở mục Phí dịch vụ": "Expand Service fee", "Thí điểm miễn phí": "Free pilot", "Tính thử phí 12%": "Try the 12% fee calculator", "So sánh": "Comparison", "Tác động (SDG)": "Impact (SDGs)", "Câu hỏi thường gặp": "Frequently asked questions", "Liên hệ": "Contact", "Thí điểm miễn phí 2 tuần": "Free 2-week pilot", "Đang thí điểm miễn phí 2 tuần · Quanh Swinburne & các trường lân cận": "Free 2-week pilot now running · Around Swinburne & nearby campuses", "Việc nhỏ, làm thật,": "Small jobs, real work,", "trả đủ.": "paid in full.", "Chọn vai của bạn": "Choose your role", "Tôi là doanh nghiệp": "I'm a business", "Đăng ký thí điểm": "Join the pilot", "Xem cách hoạt động": "See how it works", "Đã xác thực sinh viên": "Verified student", "Thiết kế": "Design", "● Đang thực hiện": "● In progress", "Poster khai trương quán cà phê": "Café grand-opening poster", "Quán cà phê gần trường · Quận 7": "Café near campus · District 7", "Giá": "Price", "250.000đ": "250,000₫", "Thời hạn": "Deadline", "3 ngày": "3 days", "Chỉnh sửa": "Revisions", "2 lần": "2 rounds", "Bản nháp 1 đã gửi": "Draft 1 sent", "Mốc 1/2 đã thanh toán": "Milestone 1/2 paid", "Sinh viên năm 2": "2nd-year student", "Thiết kế đồ họa · 6 sản phẩm trong portfolio": "Graphic design · 6 portfolio pieces", "Đánh giá hai chiều sau mỗi việc": "Two-way reviews after every job", "Vì sao cần SVLance": "Why SVLance", "Sinh viên có kỹ năng, quán xá cần người làm. Hai bên chỉ thiếu một cách tin nhau.": "Students have the skills, local shops need the help. What's missing is a way to trust each other.", "sinh viên thấy khó tìm việc hợp với lịch học": "of students struggle to find work that fits their class schedule", "từng nhận việc freelance qua kênh không chính thức": "have taken freelance jobs through informal channels", "lo nhất là bị quỵt tiền khi nhận việc từ người lạ": "worry most about not getting paid by strangers", "sẵn sàng thử dịch vụ có xác thực sinh viên (4–5/5)": "are ready to try a service with student verification (4–5/5)", "Nguồn: khảo sát 36 sinh viên do Đội Nhẹ Growing thực hiện, 17–22/09/2026. Số liệu SME sẽ được thu thập trong giai đoạn thí điểm.": "Source: survey of 36 students by team Nhẹ Growing, 17–22/09/2026. SME data will be collected during the pilot.", "Năm bước, có người điều phối đi cùng.": "Five steps, with a coordinator alongside you.", "Trong giai đoạn thí điểm, đội SVLance trực tiếp ghép từng việc và theo dõi đến khi bàn giao. Bạn không phải tự đi tìm nhau.": "During the pilot, the SVLance team matches every job by hand and follows it through to delivery. No need to hunt for each other.", "Đăng ký": "Sign up", "Sinh viên ghi kỹ năng, thời gian rảnh, mức giá. Doanh nghiệp ghi việc cần làm, ngân sách, thời hạn.": "Students list skills, availability and rates. Businesses describe the job, budget and deadline.", "Xác thực": "Verify", "Kiểm tra thẻ sinh viên hoặc email trường, xem portfolio. Chỉ ghi nhận thông tin tối thiểu.": "We check a student ID or school email and review the portfolio. Only minimal data is kept.", "Chuẩn hóa yêu cầu": "Standardise the brief", "Mỗi việc có sản phẩm bàn giao, thời hạn, số lần sửa và tiêu chí nghiệm thu rõ ràng.": "Every job has clear deliverables, a deadline, a revision limit and acceptance criteria.", "Ghép nối & theo dõi": "Match & follow up", "Điều phối viên giới thiệu sinh viên phù hợp qua Zalo và xem sản phẩm trước khi bàn giao.": "A coordinator introduces the right student via Zalo and reviews the work before delivery.", "Nghiệm thu & đánh giá": "Approve & review", "Doanh nghiệp trả trực tiếp cho sinh viên theo 2 mốc. Hai bên đánh giá lẫn nhau.": "The business pays the student directly in 2 milestones. Both sides review each other.", "Kiếm thêm từ kỹ năng bạn đang có.": "Earn more from the skills you already have.", "Thiết kế, dựng video, viết content, dịch thuật: nhận việc theo từng nhiệm vụ, không cần đi ca cố định.": "Design, video editing, content writing, translation: take jobs task by task, no fixed shifts.", "Hợp lịch học": "Fits your timetable", "Chọn việc theo thời gian rảnh của từng học kỳ.": "Pick jobs around your free time each semester.", "Nhận đủ tiền đã thỏa thuận": "Get paid the full agreed amount", "Phí dịch vụ do doanh nghiệp trả, không trừ vào thu nhập của bạn.": "The service fee is paid by the business, never deducted from your earnings.", "Bớt lo bị quỵt": "Less risk of non-payment", "Yêu cầu rõ từ đầu, thanh toán theo 2 mốc, có người điều phối hỗ trợ.": "Clear brief upfront, 2-milestone payments, and a coordinator to support you.", "Portfolio từ dự án thật": "A portfolio of real projects", "Mỗi việc hoàn thành và mỗi đánh giá là bằng chứng năng lực.": "Every finished job and every review is proof of your skills.", "Cho doanh nghiệp nhỏ": "For small businesses", "Có người làm nhanh, giá hợp việc nhỏ.": "Fast help, priced for small jobs.", "Dành cho quán ăn, cà phê, shop thời trang, dịch vụ địa phương cần làm việc lẻ mà không muốn thuê agency.": "For restaurants, cafés, fashion shops and local services that need one-off work without hiring an agency.", "Người làm đã được xác thực": "Verified freelancers", "Có xác thực sinh viên và portfolio để xem trước.": "Student status verified, with a portfolio to preview.", "Yêu cầu rõ, không phải thương lượng lại": "Clear briefs, no renegotiating", "Bản mô tả chuẩn: bàn giao gì, khi nào, sửa mấy lần.": "A standard brief: what's delivered, when, and how many revisions.", "Có người kiểm tra chất lượng": "Quality checked", "Điều phối viên xem sản phẩm trước khi gửi bạn.": "A coordinator reviews the work before it reaches you.", "Không cam kết dài hạn": "No long-term commitment", "Cần việc nào đặt việc đó.": "Order only what you need.", "Ví dụ loại việc": "Example jobs", "Poster, banner": "Posters, banners", "Video TikTok / Reels": "TikTok / Reels videos", "Bài đăng fanpage": "Fanpage posts", "Dịch menu, tài liệu": "Menu & document translation", "So với các lựa chọn hiện có": "Compared with existing options", "Không chỉ thêm một nơi đăng việc.": "Not just another job board.", "Mỗi kênh đều có điểm mạnh riêng. SVLance tập trung vào một chỗ còn trống: việc nhỏ giữa sinh viên và doanh nghiệp ở cùng khu vực.": "Every channel has its strengths. SVLance focuses on a gap: small jobs between students and businesses in the same area.", "Tiêu chí": "Criteria", "Nhóm Facebook": "Facebook groups", "Trang tuyển dụng": "Job sites", "Xác thực tình trạng sinh viên": "Student status verified", "✓ Có": "✓ Yes", "— Không": "— No", "Phù hợp việc nhỏ, ngắn ngày": "Suits small, short jobs", "✓ Trọng tâm": "✓ Core focus", "— Thiên về dài hạn": "— Mostly long-term", "Tiếng Việt, người làm gần bạn": "Vietnamese, freelancers nearby", "— Tiếng Anh, toàn cầu": "— English, global", "Có người điều phối ghép việc": "Coordinator does the matching", "— Tự tìm": "— DIY", "Mô tả việc & nghiệm thu chuẩn": "Standard brief & acceptance", "Đánh giá hai chiều": "Two-way reviews", "~ Hạn chế": "~ Limited", "Đánh giá dựa trên nội dung công khai của các nền tảng, truy cập tháng 9/2026.": "Based on each platform's public information, accessed September 2026.", "Phí minh bạch": "Transparent fees", "Sinh viên nhận đủ. Phí công bố trước.": "Students get paid in full. Fees published upfront.", "Bây giờ": "Now", "Thí điểm 2 tuần: miễn phí": "2-week pilot: free", "Không thu phí từ cả hai phía. Đội SVLance dùng giai đoạn này để kiểm tra quy trình và chất lượng.": "No fees for either side. The SVLance team uses this period to test the process and quality.", "Sau thí điểm": "After the pilot", "Phí dịch vụ 12% do doanh nghiệp trả": "12% service fee, paid by the business", "Phí được báo trước khi bạn xác nhận việc. Sinh viên nhận 100% số tiền đã thỏa thuận.": "The fee is shown before you confirm a job. Students receive 100% of the agreed amount.", "Thanh toán": "Payment", "Trả trực tiếp, theo 2 mốc": "Paid directly, in 2 milestones", "Trong thí điểm, doanh nghiệp chuyển tiền thẳng cho sinh viên. SVLance không giữ tiền của bạn.": "During the pilot, businesses transfer money straight to students. SVLance never holds your money.", "Thử tính: giá trị công việc": "Try it: job value", "Giá trị mẫu": "Sample values", "150k · Bài đăng": "150k · Post", "250k · Poster": "250k · Poster", "400k · Video ngắn": "400k · Short video", "Phí dịch vụ 12% (doanh nghiệp trả)": "12% service fee (paid by business)", "Doanh nghiệp trả tổng cộng": "Business pays in total", "Sinh viên nhận": "Student receives", "Áp dụng sau giai đoạn thí điểm. Mức phí đang được thử nghiệm và có thể điều chỉnh, luôn công bố trước khi xác nhận.": "Applies after the pilot. The fee is being tested and may change, but is always shown before you confirm.", "Tác động": "Impact", "Đóng góp cho 3 Mục tiêu Phát triển Bền vững.": "Contributing to 3 Sustainable Development Goals.", "Giáo dục có chất lượng": "Quality education", "Sinh viên có kinh nghiệm nghề nghiệp thật ngay khi còn đi học.": "Students gain real work experience while still studying.", "Việc làm bền vững": "Decent work", "Thu nhập linh hoạt, minh bạch nhờ phạm vi việc và mốc thanh toán rõ ràng.": "Flexible, transparent income thanks to clear scopes and payment milestones.", "Giảm bất bình đẳng": "Reduced inequalities", "Mở cơ hội cho sinh viên chưa có sẵn mối quan hệ trong nghề.": "Opening doors for students without industry connections.", "Tham gia đợt đầu tiên.": "Join the first cohort.", "Số chỗ có hạn để đội điều phối kịp theo sát từng việc. Điền form trong khoảng 2 phút.": "Spots are limited so our coordinators can follow every job closely. The form takes about 2 minutes.", "Bạn gửi thông tin qua form này.": "Send your details through this form.", "Điều phối viên liên hệ qua Zalo trong 24–48 giờ.": "A coordinator contacts you on Zalo within 24–48 hours.", "Sinh viên được xác thực; doanh nghiệp được hỗ trợ viết mô tả việc.": "Students get verified; businesses get help writing the job brief.", "Bắt đầu việc đầu tiên, miễn phí trong 2 tuần.": "Start your first job, free for 2 weeks.", "Mục tiêu đợt thí điểm:": "Pilot goals:", "30–40 sinh viên": "30–40 students", "10–15 doanh nghiệp": "10–15 businesses", "và": "and", "10–15 việc hoàn thành": "10–15 completed jobs", "Chọn loại đăng ký": "Choose sign-up type", "Họ và tên": "Full name", "Ưu tiên email trường": "School email preferred", "Trường": "University", "VD: Swinburne Vietnam": "e.g. Swinburne Vietnam", "Năm học": "Year of study", "Chọn": "Select", "Năm 1": "Year 1", "Năm 2": "Year 2", "Năm 3": "Year 3", "Năm 4": "Year 4", "Đã ra trường": "Graduated", "Khác": "Other", "Kỹ năng của bạn": "Your skills", "Dựng video": "Video editing", "Viết nội dung": "Content writing", "Dịch thuật": "Translation", "Kỹ năng khác của bạn": "Your other skills", "Việc khác doanh nghiệp đang tìm kiếm": "Other jobs your business is looking for", "VD: Chụp ảnh món ăn, thiết kế menu, quay video review…": "e.g. Food photography, menu design, review videos…","VD: Chụp ảnh sản phẩm, vẽ minh họa, làm website…": "e.g. Product photography, illustration, web design…", "Chưa có cũng được, đội sẽ hỏi sản phẩm mẫu.": "Don't have one yet? That's fine, we'll ask for samples.", "Thời gian rảnh mỗi tuần": "Free time per week", "Dưới 5 giờ": "Under 5 hours", "5–10 giờ": "5–10 hours", "10–20 giờ": "10–20 hours", "Trên 20 giờ": "Over 20 hours", "Mức giá kỳ vọng mỗi việc": "Expected rate per job", "Dưới 100.000đ": "Under 100,000₫", "100.000–200.000đ": "100,000–200,000₫", "200.000–400.000đ": "200,000–400,000₫", "Trên 400.000đ": "Over 400,000₫", "Số Zalo / điện thoại": "Zalo / phone number", "Tôi đồng ý để SVLance lưu các thông tin trên nhằm liên hệ và ghép việc trong giai đoạn thí điểm. SVLance chỉ thu thập thông tin tối thiểu và không yêu cầu CCCD hay bảng điểm.": "I agree that SVLance may store the information above to contact me and match jobs during the pilot. SVLance collects only minimal data and never asks for national ID or transcripts.", "Thông tin chỉ dùng để liên hệ và ghép việc, không chia sẻ cho bên thứ ba.": "Your information is used only for contact and matching, never shared with third parties.", "Tên doanh nghiệp / quán": "Business / shop name", "Loại hình": "Business type", "Ăn uống": "Food & drink", "Thời trang": "Fashion", "Dịch vụ địa phương": "Local services", "Số nhân viên": "Number of staff", "Trên 15": "Over 15", "Bạn cần thuê ngoài bao lâu một lần?": "How often do you outsource work?", "Hàng tuần": "Weekly", "Hàng tháng": "Monthly", "Vài tháng một lần": "Every few months", "Hiếm khi": "Rarely", "Việc doanh nghiệp đang tìm kiếm": "Jobs your business is looking for", "Thiết kế poster": "Poster design", "Video ngắn": "Short video", "Nội dung mạng xã hội": "Social media content", "Dịch tài liệu": "Document translation", "Ngân sách mỗi việc": "Budget per job", "Dưới 150.000đ": "Under 150,000₫", "150.000–300.000đ": "150,000–300,000₫", "300.000–500.000đ": "300,000–500,000₫", "Trên 500.000đ": "Over 500,000₫", "Thời hạn mong muốn": "Preferred deadline", "Trong 2–3 ngày": "Within 2–3 days", "Trong 1 tuần": "Within 1 week", "Trong 2 tuần": "Within 2 weeks", "Linh hoạt": "Flexible", "Người liên hệ": "Contact person", "Mô tả ngắn công việc ứng viên cần làm": "Short description of the job for the candidate", "VD: Cần 1 poster khai trương khổ A3, phong cách tươi sáng, có logo quán.": "e.g. One A3 grand-opening poster, bright style, with our logo.", "Tôi đồng ý để SVLance lưu các thông tin trên nhằm liên hệ và ghép việc trong giai đoạn thí điểm.": "I agree that SVLance may store the information above to contact me and match jobs during the pilot.", "Thí điểm miễn phí. Bạn trả trực tiếp cho sinh viên theo 2 mốc đã thống nhất.": "Free during the pilot. You pay the student directly in 2 agreed milestones.", "Đã nhận đăng ký!": "Registration received!", "Gửi thêm một đăng ký": "Submit another registration", "Bạn có thể đang thắc mắc…": "You might be wondering…", "Tham gia SVLance có mất phí không?": "Does it cost anything to join SVLance?", "Giai đoạn thí điểm 2 tuần hoàn toàn miễn phí cho cả hai phía. Sau đó, SVLance thử nghiệm phí dịch vụ 12% trên giá trị việc hoàn thành, do doanh nghiệp trả và được công bố trước khi xác nhận. Sinh viên luôn nhận đủ số tiền đã thỏa thuận.": "The 2-week pilot is completely free for both sides. After that, SVLance will test a 12% service fee on completed jobs, paid by the business and shown before confirmation. Students always receive the full agreed amount.", "Tiền có đi qua SVLance không?": "Does money go through SVLance?", "Không. Trong giai đoạn thí điểm, doanh nghiệp trả trực tiếp cho sinh viên theo 2 mốc đã thống nhất trong bản mô tả việc. SVLance không giữ tiền. Khi mở rộng, cơ chế bảo vệ thanh toán chỉ được cung cấp thông qua đối tác thanh toán được cấp phép.": "No. During the pilot, businesses pay students directly in the 2 milestones agreed in the brief. SVLance never holds money. When we scale, payment protection will only be offered through a licensed payment partner.", "Xác thực sinh viên như thế nào? Dữ liệu nào được lưu?": "How are students verified? What data is stored?", "Đội kiểm tra thẻ sinh viên còn hiệu lực hoặc email trường, và xem portfolio hoặc sản phẩm mẫu. Chỉ ghi nhận lượng thông tin tối thiểu, không yêu cầu CCCD hay bảng điểm. Bạn có thể yêu cầu xóa dữ liệu bất cứ lúc nào.": "We check a valid student ID or school email and look at a portfolio or sample work. We keep only minimal data and never ask for national ID or transcripts. You can request deletion at any time.", "Nếu sản phẩm không đạt yêu cầu thì sao?": "What if the work doesn't meet the brief?", "Mỗi việc có tiêu chí nghiệm thu và số lần chỉnh sửa ghi rõ từ đầu. Trong các giao dịch đầu, điều phối viên xem sản phẩm trước khi bàn giao và chặn những bản rõ ràng chưa đạt. Nếu vẫn có vấn đề, đội hỗ trợ xử lý và tìm người thay thế.": "Every job has acceptance criteria and a revision limit set upfront. For early jobs, a coordinator reviews the work before delivery and stops anything clearly below standard. If problems remain, the team steps in and finds a replacement.", "Nếu doanh nghiệp không trả tiền thì sao?": "What if a business doesn't pay?", "Việc thanh toán chia thành 2 mốc nên sinh viên không phải làm hết rồi mới được trả. Điều phối viên theo dõi từng mốc, và lịch sử đánh giá hai chiều giúp lọc ra những bên không giữ cam kết.": "Payment is split into 2 milestones, so students never finish everything before getting paid. Coordinators track each milestone, and two-way review history filters out anyone who doesn't keep their word.", "Vì sao chỉ thí điểm quanh Swinburne?": "Why only pilot around Swinburne?", "Bắt đầu nhỏ giúp đội theo sát từng việc và đo đúng chất lượng. SVLance chỉ mở sang trường lân cận khi khu vực đầu tiên chứng minh được doanh nghiệp quay lại đặt việc và chất lượng ổn định.": "Starting small lets the team follow every job and measure quality properly. SVLance will expand to nearby campuses only once the first area shows businesses coming back and quality holding steady.", "Dự án của Đội Nhẹ Growing, Swin-Biz Rockstar 2026 Mùa 6, Bảng 1: Nền kinh tế Gen Z.": "A project by team Nhẹ Growing, Swin-Biz Rockstar 2026 Season 6, Track 1: The Gen Z Economy.", "Chính sách dữ liệu": "Data policy", "Link portfolio": "Portfolio link", "Đăng ký thí điểm miễn phí": "Join the free pilot"};
+const UI = {
+  vi: {
+    title: "SVLance — Việc nhỏ, làm thật, trả đủ",
+    sending: "Đang gửi…", submit_student: "Gửi đăng ký", submit_sme: "Gửi yêu cầu",
+    fail: "Gửi chưa thành công, bạn thử lại giúp nhé.",
+    thanks_student: "Điều phối viên sẽ liên hệ qua Zalo trong 24–48 giờ để xác thực và giới thiệu việc phù hợp.",
+    thanks_sme: "Điều phối viên sẽ liên hệ qua Zalo trong 24–48 giờ để cùng bạn viết mô tả việc đầu tiên.",
+    msg: { required: "Vui lòng điền thông tin này.", select: "Vui lòng chọn một mục.", email: "Email chưa đúng định dạng.",
+      phone: "Số điện thoại chưa đúng (VD: 0901234567).", url: "Link chưa đúng định dạng (cần bắt đầu bằng http/https).",
+      group: "Chọn ít nhất một mục.", consent: "Bạn cần đồng ý để đội có thể liên hệ." },
+    hero: {
+      student: { sub: "Nhận việc thiết kế, dựng video, viết content từ quán xá gần trường. Làm theo lịch học của bạn, yêu cầu rõ ràng, nhận đủ tiền đã thỏa thuận.",
+        points: ["Được xác thực sinh viên, có hồ sơ năng lực rõ ràng", "Yêu cầu, thời hạn, số lần sửa ghi rõ từ đầu", "Thanh toán theo 2 mốc, không làm không công"],
+        cta: "Đăng ký làm cộng tác viên" },
+      sme: { sub: "Cần poster, video TikTok hay bài đăng fanpage? SVLance giới thiệu sinh viên đã xác thực, có portfolio, làm nhanh với giá hợp việc nhỏ.",
+        points: ["Người làm đã xác thực, xem portfolio trước", "Có điều phối viên kiểm tra chất lượng trước bàn giao", "Không cam kết dài hạn, cần việc nào đặt việc đó"],
+        cta: "Đăng việc đầu tiên miễn phí" }
+    }
+  },
+  en: {
+    title: "SVLance — Small jobs, real work, paid in full",
+    sending: "Sending…", submit_student: "Submit registration", submit_sme: "Send request",
+    fail: "Couldn't send. Please try again.",
+    thanks_student: "A coordinator will contact you on Zalo within 24–48 hours to verify you and suggest suitable jobs.",
+    thanks_sme: "A coordinator will contact you on Zalo within 24–48 hours to help you write your first job brief.",
+    msg: { required: "Please fill in this field.", select: "Please choose an option.", email: "Please enter a valid email.",
+      phone: "Invalid phone number (e.g. 0901234567).", url: "Invalid link (must start with http/https).",
+      group: "Choose at least one option.", consent: "Please agree so our team can contact you." },
+    hero: {
+      student: { sub: "Take design, video and content jobs from shops near campus. Work around your timetable, with clear briefs and full agreed pay.",
+        points: ["Verified student status and a clear portfolio", "Brief, deadline and revisions agreed upfront", "Paid in 2 milestones, never work for free"],
+        cta: "Join as a freelancer" },
+      sme: { sub: "Need a poster, a TikTok video or fanpage posts? SVLance connects you with verified students with portfolios, fast and priced for small jobs.",
+        points: ["Verified freelancers, preview portfolios first", "A coordinator checks quality before delivery", "No long-term commitment, order only what you need"],
+        cta: "Post your first job for free" }
+    }
+  }
+};
+let lang = "vi";
+const t = k => UI[lang][k];
+const locale = () => lang === "en" ? "en-US" : "vi-VN";
+const i18nText = [], i18nAttr = [];
+(function i18nCollect() {
+  // Giữ giá trị gửi lên Google Sheets bằng tiếng Việt dù đang xem tiếng Anh
+  $$("option").forEach(o => { if (!o.hasAttribute("value")) o.value = o.textContent.trim(); });
+  const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+    acceptNode: n => n.parentElement.closest("script,style,[data-i18n-skip]") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT
+  });
+  for (let n; (n = w.nextNode());) { const k = n.nodeValue.trim(); if (k && I18N_EN[k]) i18nText.push([n, n.nodeValue, k]); }
+  $$("[placeholder],[aria-label],[title]").forEach(el => ["placeholder", "aria-label", "title"].forEach(a => {
+    const v = el.getAttribute(a); if (v && I18N_EN[v.trim()]) i18nAttr.push([el, a, v]);
+  }));
+})();
+function applyLang(l, user) {
+  lang = l === "en" ? "en" : "vi";
+  const en = lang === "en";
+  document.documentElement.lang = lang;
+  document.title = t("title");
+  i18nText.forEach(([n, orig, k]) => { n.nodeValue = en ? orig.replace(k, I18N_EN[k]) : orig; });
+  i18nAttr.forEach(([el, a, orig]) => el.setAttribute(a, en ? I18N_EN[orig.trim()] : orig));
+  $$("[data-lang]").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
+  $$("[data-submit]").forEach(b => { if (!b.disabled) b.textContent = t("submit_" + b.dataset.submit); });
+  setHeroRole(currentRole);
+  $$(".field.invalid").forEach(f => fieldError(f, ""));
+  $$("[data-count]").forEach(el => { if (el.dataset.done) el.textContent = fmtPct(+el.dataset.count); });
+  const raw = calcInput.value.replace(/\D/g, "");
+  calcInput.value = raw ? parseInt(raw, 10).toLocaleString(locale()) : ""; calc();
+  if (!thanks.hidden) $("#thanksMsg").textContent = t("thanks_" + lastRole);
+  if (typeof renderSpinText === "function" && $("#wheelRot")) renderSpinText();
+  if (typeof renderPfText === "function") renderPfText();
+  try { localStorage.setItem("svl_lang", lang); } catch (e) {}
+  if (user) track("lang_switch", { lang });
+}
+$$("[data-lang]").forEach(b => b.addEventListener("click", () => applyLang(b.dataset.lang, true)));
+
+track("page_view", { referrer: document.referrer || null });
+
+// Theme toggle
+(() => {
+  const root = document.documentElement;
+  try { const t = localStorage.getItem("svl_theme"); if (t) root.dataset.theme = t; } catch (e) {}
+  $("#themeBtn").addEventListener("click", () => {
+    const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+    root.dataset.theme = dark ? "light" : "dark";
+    try { localStorage.setItem("svl_theme", root.dataset.theme); } catch (e) {}
+  });
+})();
+
+// Drawer menu (mobile)
+(() => {
+  const btn = $("#menuBtn"), drawer = $("#drawer"), overlay = $("#drawerOverlay");
+  const open = () => {
+    document.body.classList.add("menu-open"); btn.setAttribute("aria-expanded", "true");
+    setTimeout(() => $("#drawerClose").focus(), 50); track("menu_open");
+  };
+  const close = (refocus = true) => {
+    document.body.classList.remove("menu-open"); btn.setAttribute("aria-expanded", "false");
+    if (refocus) btn.focus();
+  };
+  btn.addEventListener("click", open);
+  $("#drawerClose").addEventListener("click", () => close());
+  overlay.addEventListener("click", () => close());
+  $$("[data-close]", drawer).forEach(a => a.addEventListener("click", () => close(false)));
+  document.addEventListener("keydown", e => {
+    if (!document.body.classList.contains("menu-open")) return;
+    if (e.key === "Escape") close();
+    if (e.key === "Tab") { // giữ focus trong menu
+      const f = $$("a,button", drawer).filter(el => el.offsetParent !== null);
+      if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+      else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+    }
+  });
+  $$(".dm-toggle", drawer).forEach(t => t.addEventListener("click", () => {
+    const sub = document.getElementById(t.getAttribute("aria-controls"));
+    const isOpen = t.getAttribute("aria-expanded") === "true";
+    t.setAttribute("aria-expanded", String(!isOpen));
+    sub.style.maxHeight = isOpen ? "0px" : sub.scrollHeight + "px";
+  }));
+  addEventListener("resize", () => { if (innerWidth > 1100 && document.body.classList.contains("menu-open")) close(false); });
+})();
+
+// Header border on scroll + mobile CTA
+const header = $("header.site"), mobileCta = $("#mobileCta"), signup = $("#dang-ky");
+let signupVisible = false;
+new IntersectionObserver(([e]) => { signupVisible = e.isIntersecting; onScroll(); }, { threshold: 0.05 }).observe(signup);
+function onScroll() {
+  header.classList.toggle("scrolled", scrollY > 8);
+  mobileCta.classList.toggle("show", scrollY > 500 && !signupVisible);
+}
+addEventListener("scroll", onScroll, { passive: true }); onScroll();
+
+// Hero role toggle
+const check = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>';
+let currentRole = "student";
+function setHeroRole(role, user) {
+  currentRole = role;
+  $$("[data-role-btn]").forEach(b => b.setAttribute("aria-pressed", b.dataset.roleBtn === role));
+  const d = UI[lang].hero[role], sub = $("#heroSub"), pts = $("#heroPoints");
+  const apply = () => {
+    sub.textContent = d.sub;
+    pts.innerHTML = d.points.map(p => `<li>${check}<span>${p}</span></li>`).join("");
+    $("#heroCta").textContent = d.cta; $("#heroCta").dataset.role = role;
+    sub.classList.remove("fade"); pts.classList.remove("fade");
+  };
+  if (user && !reduceMotion) { sub.classList.add("fade"); pts.classList.add("fade"); setTimeout(apply, 160); } else apply();
+  if (user) track("role_toggle", { role });
+}
+$$("#heroSub, #heroPoints").forEach(el => el.style.transition = "opacity .16s");
+$$("[data-role-btn]").forEach(b => b.addEventListener("click", () => setHeroRole(b.dataset.roleBtn, true)));
+setHeroRole("student");
+
+// CTA clicks -> select form tab
+$$("[data-cta]").forEach(a => a.addEventListener("click", () => {
+  const role = a.dataset.role || currentRole;
+  track("cta_click", { position: a.dataset.cta, role });
+  if (a.getAttribute("href") === "#dang-ky") selectTab(role);
+}));
+
+// Reveal on scroll
+if (!reduceMotion && "IntersectionObserver" in window) {
+  document.documentElement.classList.add("js-reveal");
+  const revealAll = () => $$(".reveal").forEach(el => el.classList.add("in"));
+  // Lưới an toàn: nếu 3 giây sau mà chưa cuộn (preview/ảnh chụp/iframe không cuộn), hiện hết
+  let userScrolled = false;
+  addEventListener("scroll", () => { userScrolled = true; }, { once: true, passive: true });
+  setTimeout(() => { if (!userScrolled) revealAll(); }, 3000);
+  addEventListener("beforeprint", revealAll);
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+  $$(".reveal").forEach((el, i) => { el.style.transitionDelay = (el.parentElement.classList.contains("steps") ? (i % 5) * 70 : 0) + "ms"; io.observe(el); });
+} else $$(".reveal").forEach(el => el.classList.add("in"));
+
+// Count up stats
+const fmtPct = v => (lang === "en" ? v.toFixed(1) : v.toFixed(1).replace(".", ",")) + "%";
+const statIO = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return; statIO.unobserve(e.target);
+  const el = e.target, target = parseFloat(el.dataset.count); el.dataset.done = "1";
+  if (reduceMotion) { el.textContent = fmtPct(target); return; }
+  const t0 = performance.now(), dur = 1200;
+  (function step(t) { const k = Math.min(1, (t - t0) / dur), ease = 1 - Math.pow(1 - k, 3); el.textContent = fmtPct(target * ease); if (k < 1) requestAnimationFrame(step); })(t0);
+}), { threshold: 0.6 });
+$$("[data-count]").forEach(el => statIO.observe(el));
+
+// Fee calculator
+const vnd = n => n.toLocaleString(locale()) + (lang === "en" ? "₫" : "đ");
+const calcInput = $("#calcValue"); let calcTracked = false;
+function calc() {
+  const raw = parseInt(calcInput.value.replace(/\D/g, ""), 10) || 0;
+  const fee = Math.round(raw * 0.12);
+  $("#calcFee").textContent = vnd(fee); $("#calcTotal").textContent = vnd(raw + fee); $("#calcStudent").textContent = vnd(raw);
+  return raw;
+}
+calcInput.addEventListener("input", () => {
+  const raw = calcInput.value.replace(/\D/g, "").slice(0, 9);
+  calcInput.value = raw ? parseInt(raw, 10).toLocaleString(locale()) : "";
+  calc(); if (!calcTracked) { track("calculator_used", { source: "input" }); calcTracked = true; }
+});
+$$(".presets button").forEach(b => b.addEventListener("click", () => {
+  calcInput.value = parseInt(b.dataset.v, 10).toLocaleString(locale()); calc(); track("calculator_used", { source: "preset", value: +b.dataset.v });
+}));
+calc();
+
+// FAQ
+$$(".faq details").forEach(d => d.addEventListener("toggle", () => { if (d.open) track("faq_open", { q: d.querySelector("summary").textContent }); }));
+
+/* =========================================================
+   4. FORMS
+   ========================================================= */
+const forms = { student: $("#form-student"), sme: $("#form-sme") };
+const thanks = $("#thanks"); let lastRole = "student";
+
+function selectTab(role) {
+  $$("[data-tab]").forEach(t => { const on = t.dataset.tab === role; t.setAttribute("aria-selected", on); t.tabIndex = on ? 0 : -1; });
+  Object.entries(forms).forEach(([r, f]) => f.hidden = r !== role || !thanks.hidden);
+}
+$$("[data-tab]").forEach(t => {
+  t.addEventListener("click", () => { thanks.hidden = true; selectTab(t.dataset.tab); });
+  t.addEventListener("keydown", e => {
+    if (e.key === "ArrowRight" || e.key === "ArrowLeft") { const other = $(`[data-tab="${t.dataset.tab === "student" ? "sme" : "student"}"]`); other.click(); other.focus(); }
+  });
+});
+
+function fieldError(field, msg) {
+  field.classList.toggle("invalid", !!msg);
+  const m = field.querySelector(".err-msg"); if (m) m.textContent = msg || "";
+  const input = field.querySelector("input:not([type=checkbox]),select");
+  if (input) input.setAttribute("aria-invalid", msg ? "true" : "false");
+}
+function validate(form) {
+  let firstBad = null;
+  form.querySelectorAll(".field").forEach(field => {
+    let msg = "";
+    const group = field.dataset.group;
+    if (group) { if (!field.querySelector("input:checked")) msg = UI[lang].msg.group; }
+    else {
+      const el = field.querySelector("input,select,textarea"); if (!el) return;
+      const v = (el.type === "checkbox") ? el.checked : el.value.trim();
+      if (el.required && !v) msg = el.type === "checkbox" ? UI[lang].msg.consent : el.tagName === "SELECT" ? UI[lang].msg.select : UI[lang].msg.required;
+      else if (v && el.type === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) msg = UI[lang].msg.email;
+      else if (v && el.type === "tel" && !/^(\+?84|0)\d{9,10}$/.test(v.replace(/[\s.-]/g, ""))) msg = UI[lang].msg.phone;
+      else if (v && el.type === "url" && !/^https?:\/\/\S+\.\S+/.test(v)) msg = UI[lang].msg.url;
+    }
+    fieldError(field, msg);
+    if (msg && !firstBad) firstBad = field;
+    if (msg) track("form_error", { role: form.dataset.role, field: (field.querySelector("[name]") || {}).name });
+  });
+  if (firstBad) (firstBad.querySelector("input,select,textarea")).focus();
+  return !firstBad;
+}
+// Ô "Khác": hiện khi tick "Khác", ẩn và bỏ bắt buộc khi bỏ tick
+function syncOther(form) {
+  $$("input[data-other]", form).forEach(cb => {
+    const input = document.getElementById(cb.dataset.other), wrap = input.closest(".field");
+    wrap.hidden = !cb.checked; input.required = cb.checked;
+    if (!cb.checked) { input.value = ""; fieldError(wrap, ""); }
+  });
+}
+$$("input[data-other]").forEach(cb => cb.addEventListener("change", () => {
+  syncOther(cb.form);
+  if (cb.checked) document.getElementById(cb.dataset.other).focus();
+}));
+
+/* =========================================================
+   NHIỀU LINK PORTFOLIO: nút + thêm ô, nút × xóa ô (tối đa PF_MAX link)
+   ========================================================= */
+const PF_MAX = 5;
+const PF_TEXT = {
+  vi: { add: "Thêm link khác", max: n => `Tối đa ${n} link`, del: "Xóa link này", label: n => `Link portfolio ${n}` },
+  en: { add: "Add another link", max: n => `Up to ${n} links`, del: "Remove this link", label: n => `Portfolio link ${n}` }
+};
+const pfRows = () => $$(".pf-row", forms.student);
+function renderPfText() {
+  const s = PF_TEXT[lang], n = pfRows().length + 1;
+  $("#pfAddText").textContent = s.add;
+  $("#pfAdd").hidden = n >= PF_MAX;
+  $("#pfAddHint").textContent = n >= PF_MAX ? s.max(PF_MAX) : "";
+  pfRows().forEach((row, i) => {
+    row.querySelector("input").setAttribute("aria-label", s.label(i + 2));
+    row.querySelector(".pf-del").setAttribute("aria-label", s.del);
+  });
+}
+function addPfRow() {
+  if (pfRows().length + 1 >= PF_MAX) return;
+  const row = document.createElement("div");
+  row.className = "field full pf-row"; row.setAttribute("data-i18n-skip", "");
+  row.innerHTML = `<div class="pf-line"><input name="portfolio" type="url" placeholder="Behance, Drive, TikTok, Canva…"><button type="button" class="pf-del"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><span class="err-msg"></span>`;
+  $("#pfAddRow").before(row);
+  row.querySelector(".pf-del").addEventListener("click", () => { row.remove(); renderPfText(); $("#pfAdd").hidden || $("#pfAdd").focus(); });
+  renderPfText();
+  row.querySelector("input").focus();
+}
+function clearPfRows() { pfRows().forEach(r => r.remove()); renderPfText(); }
+// Người dùng hay gõ "tiktok.com/@abc": tự thêm https:// khi rời ô
+document.addEventListener("blur", e => {
+  const el = e.target;
+  if (el.matches && el.matches('input[type="url"]') && el.value.trim() && !/^https?:\/\//i.test(el.value.trim()) && /\.\w{2,}/.test(el.value)) {
+    el.value = "https://" + el.value.trim().replace(/^\/+/, "");
+  }
+}, true);
+$("#pfAdd").addEventListener("click", addPfRow);
+renderPfText();
+
+/* =========================================================
+   5. VÒNG QUAY MAY MẮN
+   - Kết quả được chọn lúc bấm Gửi (theo WEIGHT) và ghi vào Google Sheets cùng dòng đăng ký.
+   - Vòng quay chỉ chạy tới đúng ô đã chọn. Sửa tỉ lệ ở cột weight (tổng không cần bằng 100).
+   ========================================================= */
+const ICON = {
+  candy: '<circle cx="12" cy="12" r="4.3"/><path d="M8 10.2 3 7v10l5-3.2M16 10.2 21 7v10l-5-3.2"/><path d="M10.4 10.6l3 2.8"/>',
+  snack: '<path d="M6.4 5h11.2l1 14H5.4z"/><path d="M5.8 5l1.5-2 1.5 2 1.5-2 1.5 2 1.5-2 1.5 2 1.5-2 1.5 2M5.4 19l1.6 2 1.6-2 1.6 2 1.6-2 1.6 2 1.6-2 1.6 2 1.6-2"/><ellipse cx="12" cy="12" rx="3.2" ry="2.3"/>',
+  drink: '<path d="M6.5 8.5h11l-1.3 11.6a1 1 0 0 1-1 .9H8.8a1 1 0 0 1-1-.9z"/><path d="M5.5 8.5h13M12.5 8.5 14.6 3H17"/><path d="M7.2 13h9.6"/>',
+  monitor: '<rect x="3" y="4" width="18" height="12" rx="1.6"/><path d="M9 20.5h6M12 16v4.5"/>'
+};
+// Thứ tự = thứ tự các ô trên vòng quay (theo chiều kim đồng hồ, ô 0 ở trên cùng)
+const PRIZES = [
+  { id: "candy",       icons: ["candy"],          vi: "Kẹo",         en: "Candy",         weight: 45, color: 0 },
+  { id: "snack_candy", icons: ["snack", "candy"], vi: "Bánh + Kẹo",  en: "Snack + Candy", weight: 6,  color: 1 },
+  { id: "snack",       icons: ["snack"],          vi: "Bánh snack",  en: "Snack",         weight: 28, color: 2 },
+  { id: "monitor",     icons: ["monitor"],        vi: "Màn hình",    en: "Monitor",       weight: 0,  color: 3 },
+  { id: "drink",       icons: ["drink"],          vi: "Nước",        en: "Drink",         weight: 18, color: 0 },
+  { id: "snack_drink", icons: ["snack", "drink"], vi: "Bánh + Nước", en: "Snack + Drink", weight: 3,  color: 1 }
+];
+const SPIN_TEXT = {
+  vi: { title: "Quay để nhận quà!", sub: "Mỗi lượt đăng ký được quay 1 lần.", btn: "Quay ngay", spinning: "Đang quay…", done: "Đã quay",
+        lead: "Chúc mừng! Bạn nhận được", note: "Chụp màn hình hoặc ghi lại mã này và đưa cho đội SVLance để nhận quà.", hub: "Quay",
+        chooseTitle: "Chọn trò chơi để nhận quà!", chooseSub: "Mỗi lượt đăng ký được chọn 1 trò.",
+        wheelTitle: "Vòng quay", wheelSub: "Quay ngay trên trang này",
+        boothTitle: "Bắn quà", boothSub: "Chơi tại quầy SVLance",
+        boothHead: "Mời bạn đến quầy chơi Bắn quà!", boothText: "Đến quầy của SVLance tại sự kiện để chơi trò Bắn quà bằng tay cầm. Bắn rơi món nào, nhận món đó.",
+        boothStaff: "Liên hệ nhân viên", boothReg: "Mã đăng ký của bạn", boothNote: "Đưa mã này cho nhân viên để được nhận lượt chơi." },
+  en: { title: "Spin to win a gift!", sub: "Each registration gets 1 spin.", btn: "Spin now", spinning: "Spinning…", done: "Spun",
+        lead: "Congratulations! You won", note: "Take a screenshot or note this code and show it to the SVLance team to collect your gift.", hub: "Spin",
+        chooseTitle: "Pick a game to win a gift!", chooseSub: "Each registration gets 1 game.",
+        wheelTitle: "Lucky wheel", wheelSub: "Spin right here on this page",
+        boothTitle: "Prize shooter", boothSub: "Play at the SVLance booth",
+        boothHead: "Come play Prize shooter at our booth!", boothText: "Visit the SVLance booth at the event to play Prize shooter with a game controller. Knock a prize down and it's yours.",
+        boothStaff: "Ask for our staff member", boothReg: "Your registration code", boothNote: "Show this code to our staff to get your turn." }
+};
+// Lượt chơi sau mỗi đăng ký: { role, regId, choice: null | "wheel" | "booth" }
+let play = null;
+function makeRegId() {
+  const A = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789", b = new Uint8Array(5); crypto.getRandomValues(b);
+  return "DK-" + [...b].map(x => A[x % A.length]).join("");
+}
+// Ghi lựa chọn (và quà nếu là vòng quay) vào đúng dòng đăng ký trong Sheet, dò theo mã đăng ký
+function sendChoice(extra) {
+  const rec = { action: "update", role: play.role, reg_id: play.regId, ...extra };
+  if (!SHEETS_WEBHOOK) { console.log("[sendChoice]", rec); return Promise.resolve(); }
+  const send = () => fetch(SHEETS_WEBHOOK, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(rec) });
+  return send().catch(() => new Promise(r => setTimeout(r, 2500)).then(send)).catch(() => {});
+}
+function showChoice(role, regId) {
+  play = { role, regId, choice: null }; round = null;
+  $("#chooseBox").hidden = false; $("#spinBox").hidden = true; $("#boothBox").hidden = true; $("#againBtn").hidden = true; $("#prizeBox").hidden = true;
+  renderSpinText();
+}
+function chooseWheel() {
+  if (!play || play.choice) return;
+  play.choice = "wheel";
+  const idx = drawPrize(), code = makeCode();
+  sendChoice({ play_choice: "Vòng quay", prize: PRIZES[idx].vi, prize_code: code });
+  track("game_choice", { role: play.role, choice: "wheel" });
+  $("#chooseBox").hidden = true; $("#spinBox").hidden = false;
+  startRound(idx, code);
+  $("#spinBox").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
+}
+function chooseBooth() {
+  if (!play || play.choice) return;
+  play.choice = "booth";
+  sendChoice({ play_choice: "Bắn quà tại quầy" });
+  track("game_choice", { role: play.role, choice: "booth" });
+  $("#chooseBox").hidden = true; $("#boothBox").hidden = false; $("#againBtn").hidden = false;
+  renderSpinText();
+  $("#boothBox").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
+}
+$("#chooseWheel").addEventListener("click", chooseWheel);
+$("#chooseBooth").addEventListener("click", chooseBooth);
+const ST = () => SPIN_TEXT[lang];
+const TOTAL_W = PRIZES.reduce((s, p) => s + p.weight, 0);
+const SLICE = 360 / PRIZES.length;
+let round = null; // { idx, code, spun }
+let wheelAngle = 0;
+
+function rand01() { const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] / 4294967296; }
+function drawPrize() {
+  let r = rand01() * TOTAL_W;
+  for (let i = 0; i < PRIZES.length; i++) { if (PRIZES[i].weight <= 0) continue; r -= PRIZES[i].weight; if (r < 0) return i; }
+  return PRIZES.findIndex(p => p.weight > 0);
+}
+function makeCode() {
+  const A = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789", b = new Uint8Array(4); crypto.getRandomValues(b);
+  return "SVL-" + [...b].map(x => A[x % A.length]).join("");
+}
+const iconSvg = (name, size = 28) =>
+  `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[name]}</svg>`;
+
+function pt(r, deg) { const a = deg * Math.PI / 180; return [(r * Math.sin(a)).toFixed(2), (-r * Math.cos(a)).toFixed(2)]; }
+function renderWheel() {
+  const R = 142;
+  $("#wheelRot").innerHTML = PRIZES.map((p, i) => {
+    const c = i * SLICE, [x0, y0] = pt(R, c - SLICE / 2), [x1, y1] = pt(R, c + SLICE / 2);
+    const k = p.icons.length === 1 ? 1.85 : 1.3, gap = p.icons.length === 1 ? 0 : 17;
+    const icons = p.icons.map((n, j) => {
+      const x = p.icons.length === 1 ? 0 : (j ? gap : -gap);
+      return `<g transform="translate(${x},-72) scale(${k}) translate(-12,-12)" class="w-icon w-s${p.color}t">${ICON[n]}</g>`;
+    }).join("");
+    return `<path class="w-s${p.color}" d="M0 0 L${x0} ${y0} A${R} ${R} 0 0 1 ${x1} ${y1} Z"/>` +
+      `<g transform="rotate(${c})">${icons}<text class="w-label w-s${p.color}t" x="0" y="-112" text-anchor="middle" dominant-baseline="middle">${p[lang]}</text></g>`;
+  }).join("") + `<g stroke="#0E1221" stroke-width="2.5">${PRIZES.map((_, i) => { const [x, y] = pt(R, i * SLICE + SLICE / 2); return `<line x1="0" y1="0" x2="${x}" y2="${y}"/>`; }).join("")}</g>`;
+  $("#wheelDots").innerHTML = Array.from({ length: 18 }, (_, i) => { const [x, y] = pt(148, i * 20); return `<circle class="w-dot${i % 2 ? " alt" : ""}" cx="${x}" cy="${y}" r="3.2"/>`; }).join("");
+}
+function renderSpinText() {
+  const s = ST();
+  $("#chooseTitle").textContent = s.chooseTitle; $("#chooseSub").textContent = s.chooseSub;
+  $("#cwTitle").textContent = s.wheelTitle; $("#cwSub").textContent = s.wheelSub;
+  $("#cbTitle").textContent = s.boothTitle; $("#cbSub").textContent = s.boothSub;
+  $("#boothTitle").textContent = s.boothHead; $("#boothText").textContent = s.boothText;
+  $("#boothStaffLabel").textContent = s.boothStaff; $("#boothRegLabel").textContent = s.boothReg; $("#boothNote").textContent = s.boothNote;
+  $("#boothReg").textContent = play ? play.regId : "";
+  $("#spinTitle").textContent = s.title; $("#spinSub").textContent = s.sub;
+  $("#hubBtn").setAttribute("aria-label", s.hub);
+  const spinBtn = $("#spinBtn");
+  spinBtn.textContent = !round || !round.spun ? (round && round.spinning ? s.spinning : s.btn) : s.done;
+  renderWheel();
+  if (round && round.spun) showPrize(false);
+}
+function showPrize(animate) {
+  const p = PRIZES[round.idx], s = ST();
+  $("#prizeIcon").innerHTML = p.icons.map(n => iconSvg(n, p.icons.length > 1 ? 26 : 34)).join("");
+  $("#prizeLead").textContent = s.lead; $("#prizeName").textContent = p[lang];
+  $("#prizeCode").textContent = round.code; $("#prizeNote").textContent = s.note;
+  const box = $("#prizeBox"); box.hidden = false;
+  if (!animate) box.style.animation = "none";
+}
+function confetti() {
+  if (reduceMotion) return;
+  const wrap = document.createElement("div"); wrap.className = "confetti";
+  const colors = ["#2952FF", "#D7FF3A", "#FF7A1A", "#11845B", "#FFFFFF"];
+  for (let i = 0; i < 70; i++) {
+    const c = document.createElement("i");
+    c.style.left = Math.random() * 100 + "vw"; c.style.background = colors[i % colors.length];
+    c.style.setProperty("--dx", (Math.random() * 160 - 80) + "px"); c.style.setProperty("--rot", (Math.random() * 900 - 450) + "deg");
+    c.style.animationDuration = (1.8 + Math.random() * 1.6) + "s"; c.style.animationDelay = (Math.random() * .4) + "s";
+    wrap.appendChild(c);
+  }
+  document.body.appendChild(wrap); setTimeout(() => wrap.remove(), 4200);
+}
+function spin() {
+  if (!round || round.spun || round.spinning) return;
+  round.spinning = true; $("#spinBtn").disabled = true; $("#hubBtn").disabled = true; $("#spinBtn").textContent = ST().spinning;
+  track("spin_start", { role: lastRole });
+  // Đưa tâm ô trúng lên dưới kim (trên cùng), lệch ngẫu nhiên trong ô cho tự nhiên
+  const jitter = (rand01() - .5) * SLICE * .6;
+  const target = 360 - (round.idx * SLICE + jitter);
+  const base = wheelAngle - (wheelAngle % 360);
+  wheelAngle = base + 360 * (reduceMotion ? 1 : 6) + target;
+  const g = $("#wheelRot"); g.style.transitionDuration = reduceMotion ? ".6s" : "";
+  g.style.transform = `rotate(${wheelAngle}deg)`;
+  let finished = false;
+  const finish = () => {
+    if (finished) return; finished = true;
+    round.spinning = false; round.spun = true;
+    $("#spinBtn").textContent = ST().done; showPrize(true); confetti();
+    $("#againBtn").hidden = false;
+    track("spin_result", { role: lastRole, prize: PRIZES[round.idx].id });
+    $("#prizeBox").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
+  };
+  g.addEventListener("transitionend", finish, { once: true });
+  setTimeout(finish, reduceMotion ? 900 : 5600); // dự phòng nếu transitionend không chạy
+}
+function startRound(idx, code) {
+  round = { idx, code, spun: false, spinning: false };
+  const g = $("#wheelRot"); g.style.transition = "none"; wheelAngle = 0; g.style.transform = "rotate(0deg)";
+  void g.getBoundingClientRect(); g.style.transition = "";
+  $("#prizeBox").hidden = true; $("#prizeBox").style.animation = ""; $("#againBtn").hidden = true;
+  $("#spinBtn").disabled = false; $("#hubBtn").disabled = false;
+  renderSpinText();
+}
+$("#spinBtn").addEventListener("click", spin);
+$("#hubBtn").addEventListener("click", spin);
+renderSpinText();
+
+Object.values(forms).forEach(form => {
+  let started = false;
+  form.addEventListener("input", e => {
+    if (!started) { started = true; track("form_start", { role: form.dataset.role }); }
+    const f = e.target.closest(".field"); if (f && f.classList.contains("invalid")) fieldError(f, "");
+  });
+  form.addEventListener("submit", async e => {
+    e.preventDefault();
+    if (!validate(form)) return;
+    const fd = new FormData(form), data = {};
+    for (const [k, v] of fd.entries()) { if (k === "consent") { data.consent = true; continue; } data[k] = data[k] ? [].concat(data[k], v) : v; }
+    // Nhiều link portfolio: bỏ ô trống, gộp thành 1 ô trong Sheet (mỗi link cách nhau dấu phẩy)
+    if (data.portfolio !== undefined) data.portfolio = [].concat(data.portfolio).map(s => s.trim()).filter(Boolean);
+    // Gộp kỹ năng tự ghi vào cột "Kỹ năng": "Khác" -> "Khác: <nội dung>"
+    if (data.skills_other) {
+      data.skills = [].concat(data.skills).map(s => s === "Khác" ? "Khác: " + data.skills_other.trim() : s);
+      delete data.skills_other;
+    }
+    if (data.tasks_other) {
+      data.tasks = [].concat(data.tasks).map(s => s === "Khác" ? "Khác: " + data.tasks_other.trim() : s);
+      delete data.tasks_other;
+    }
+    // Mã đăng ký: dùng để ghi lựa chọn trò chơi / quà vào đúng dòng này trong Sheet
+    const regId = makeRegId(); data.reg_id = regId;
+    const btn = form.querySelector("button[type=submit]"); btn.disabled = true; btn.textContent = t("sending");
+    try {
+      await submitLead(form.dataset.role, data);
+      track("form_submit", { role: form.dataset.role });
+      form.reset(); syncOther(form); clearPfRows(); started = false; form.hidden = true;
+      lastRole = form.dataset.role; $("#thanksMsg").textContent = t("thanks_" + lastRole);
+      showChoice(form.dataset.role, regId);
+      thanks.hidden = false; thanks.focus();
+      $("#chooseBox").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
+    } catch (err) {
+      alert(t("fail"));
+    } finally { btn.disabled = false; btn.textContent = t("submit_" + form.dataset.role); }
+  });
+});
+$("#againBtn").addEventListener("click", () => { thanks.hidden = true; selectTab($("[data-tab][aria-selected=true]").dataset.tab); });
+
+// Ngôn ngữ ban đầu: ?lang=en trên link (dùng cho QR tiếng Anh) > lựa chọn đã lưu > tiếng Việt
+(() => {
+  let l = new URLSearchParams(location.search).get("lang");
+  if (!l) { try { l = localStorage.getItem("svl_lang"); } catch (e) {} }
+  if (l === "en") applyLang("en");
+})();
+</script>
+</body>
+</html>
